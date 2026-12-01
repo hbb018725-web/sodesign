@@ -36,7 +36,7 @@ npm run images       # 从原始素材重新生成网站图片（见下）
 
 ## 预览
 
-推送到 `main` 后，`.github/workflows/pages.yml` 自动发布到 GitHub Pages（子路径 `/仓库名/`，带 noindex 不被搜索引擎收录）。本地模拟：`SITE_URL=https://xxx.github.io BASE_PATH=/sodesign NOINDEX=1 npm run build`。
+首次使用需在仓库 Settings → Pages 把发布来源设为 GitHub Actions。之后推送到 `main` 后，`.github/workflows/pages.yml` 自动发布到 GitHub Pages（子路径 `/仓库名/`，带 noindex 不被搜索引擎收录）。本地模拟：`SITE_URL=https://xxx.github.io BASE_PATH=/sodesign NOINDEX=1 npm run build`。
 
 ## 上线前
 
