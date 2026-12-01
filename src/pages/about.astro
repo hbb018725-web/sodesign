@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { site, isPlaceholder } from '../data/site';
+import { img } from '../lib/images';
+const d = site.designer;
+const mood = img('linyin', 'kitchen-1');
+const services = [
+  { zh: '方案设计', t: '从平面布局、动线到空间比例的整体设计。' },
+  { zh: '效果图与材料', t: '空间效果图，主要材料与色彩方案。' },
+  { zh: '施工图深化', t: '〔平面、立面、节点详图，以及灯位与水电点位〕' },
+  { zh: '〔驻场配合〕', t: '〔施工阶段的现场服务方式，待设计师确认〕' },
+];
+---
+<Base title="关于" description={`${d.name}，SoDesign 主持设计师。`}>
+  <section class="wrap intro">
+    <div class="portrait" data-reveal>
+      {d.portrait ? <img src={d.portrait} alt={d.name} /> : (
+        <div class="portrait-ph"><span>设计师照片<br /><small>竖幅 4:5 · 自然光 · 素墙背景</small></span></div>
+      )}
+    </div>
+    <div class="text">
+      <p class="eyebrow" data-reveal><span class="dot"></span>About</p>
+      <h1 class="serif" data-reveal>
+        <span class={isPlaceholder(d.name) ? 'ph' : ''}>{d.name}</span>
+        <small class="latin">{d.nameEn}</small>
+      </h1>
+      <p class="role" data-reveal>{d.role}</p>
+      {d.bio.map((b) => <p class={isPlaceholder(b) ? 'ph' : ''} data-reveal>{b}</p>)}
+      <dl class="facts" data-reveal>
+        {d.facts.map((f) => (
+          <div><dt>{f.k}</dt><dd class={`serif ${isPlaceholder(f.v) ? 'ph' : ''}`}>{f.v}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap belief">
+    <div class="belief-pic" data-reveal><Pic img={mood} sizes="(min-width: 900px) 50vw, 100vw" ratio="4 / 3" position="70% 50%" alt="" /></div>
+    <div class="belief-text">
+      <p class="eyebrow" data-reveal><span class="dot"></span>Belief</p>
+      <h2 class="serif" data-reveal>先看怎么住，<br />再谈长什么样。</h2>
+      <p data-reveal>动笔之前，先弄清楚这个家里住着谁：谁早起、谁晚归，孩子在哪里玩，长辈走几步到卫生间。把这些理顺，空间就有了秩序，材料和造型不必多做文章。</p>
+      <p data-reveal>所以这些房子很少刻意装饰：木头留着纹理，石材保持本色，光从合适的地方进来。</p>
+    </div>
+  </section>
+
+  <section class="wrap services">
+    <div class="sv-head">
+      <p class="eyebrow" data-reveal><span class="dot"></span>Services</p>
+      <h2 class="serif" data-reveal>服务</h2>
+    </div>
+    <ol>
+      {services.map((s, i) => (
+        <li data-reveal style={`--d:${i * 100}ms`}>
+          <span class="latin n">{String(i + 1).padStart(2, '0')}</span>
+          <span class={`serif zh ${isPlaceholder(s.zh) ? 'ph' : ''}`}>{s.zh}</span>
+          <span class={`t ${isPlaceholder(s.t) ? 'ph' : ''}`}>{s.t}</span>
+        </li>
+      ))}
+    </ol>
+    <p class="sv-note ph" data-reveal>〔以上各项是否可单独委托、施工图具体包含哪些图纸，待设计师确认〕</p>
+  </section>
+</Base>
+<style>
+  .intro { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--space-1); padding-block: var(--space-1) var(--space-2); align-items: end; }
+  .portrait { max-width: 480px; }
+  .portrait img, .portrait-ph { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+  .portrait-ph { display: grid; place-items: center; text-align: center; border: 1px dashed var(--line-strong); color: var(--fg-faint); font-size: 13px; letter-spacing: .2em; line-height: 2.2; }
+  .portrait-ph small { font-size: 11px; letter-spacing: .1em; }
+  .text { display: grid; gap: 22px; max-width: 36em; color: var(--fg-soft); }
+  h1 { font-size: clamp(36px, 4.4vw, 64px); font-weight: 300; letter-spacing: .16em; color: var(--fg); display: grid; gap: 12px; }
+  h1 small { font-size: 12px; text-transform: uppercase; color: var(--fg-faint); }
+  .role { font-size: 12px; letter-spacing: .3em; color: var(--fg-faint); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-top: 12px; }
+  .facts div { padding: 18px 0; display: grid; gap: 6px; }
+  .facts dt { font-size: 11px; letter-spacing: .24em; color: var(--fg-faint); }
+  .facts dd { font-size: 22px; font-weight: 300; color: var(--fg); }
+  .belief { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-1); align-items: center; padding-block: var(--space-2); border-top: 1px solid var(--line); }
+  .belief-text { display: grid; gap: 24px; max-width: 30em; color: var(--fg-soft); }
+  .belief-text h2, .sv-head h2 { font-size: clamp(28px, 3.2vw, 46px); font-weight: 300; letter-spacing: .2em; line-height: 1.6; color: var(--fg); }
+  .services { display: grid; grid-template-columns: 1fr 2.2fr; gap: var(--space-1); padding-block: var(--space-2) 0; border-top: 1px solid var(--line); }
+  .sv-head { display: grid; gap: 20px; align-content: start; }
+  .services li { display: grid; grid-template-columns: 3em 9em 1fr; align-items: baseline; gap: 16px; padding-block: 22px; border-top: 1px solid var(--line); }
+  .services li:last-child { border-bottom: 1px solid var(--line); }
+  .n { font-size: 11px; color: var(--fg-faint); }
+  .sv-note { grid-column: 2; font-size: 12px; justify-self: start; }
+  .zh { font-size: 19px; letter-spacing: .16em; }
+  .t { color: var(--fg-soft); font-size: 14px; }
+  @media (max-width: 900px) {
+    .intro, .belief, .services { grid-template-columns: 1fr; }
+    .services li { grid-template-columns: 2.4em 1fr; }
+    .t { grid-column: 2; }
+    .sv-note { grid-column: 1; }
+    .facts dd { font-size: 18px; }
+  }
+</style>

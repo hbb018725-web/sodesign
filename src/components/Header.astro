@@ -1,0 +1,68 @@
+---
+import Logo from './Logo.astro';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/works/', zh: '作品', en: 'Works' },
+  { href: '/about/', zh: '关于', en: 'About' },
+  { href: '/contact/', zh: '联系', en: 'Contact' },
+];
+const active = (href: string) => path.startsWith(href);
+---
+<header class="site-header" data-header>
+  <div class="bar wrap">
+    <a href="/" class="brand" aria-label="SoDesign 首页">
+      <Logo variant="full" />
+    </a>
+    <nav aria-label="主导航">
+      <ul>
+        {nav.map((n) => (
+          <li>
+            <a href={n.href} aria-current={active(n.href) ? 'page' : undefined}>
+              <span class="zh">{n.zh}</span>
+              <span class="en">{n.en}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    height: var(--header-h);
+    transition: background-color .6s var(--ease), border-color .6s var(--ease), transform .6s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  .site-header.is-scrolled {
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+    border-bottom-color: var(--line);
+  }
+  .site-header.is-hidden { transform: translateY(-100%); }
+  .bar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: block; width: 148px; color: var(--fg); }
+  ul { display: flex; gap: clamp(20px, 4vw, 56px); }
+  nav a {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 6px 0; line-height: 1;
+  }
+  .zh { font-family: var(--serif); font-size: 14px; letter-spacing: .32em; margin-right: -.32em; }
+  .en {
+    font-family: var(--latin); font-size: 9px; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--fg-faint); margin-right: -.24em;
+  }
+  nav a::before {
+    content: ""; position: absolute; top: -4px; left: 50%; width: 4px; height: 4px; margin-left: -2px;
+    border-radius: 50%; background: var(--dot); opacity: 0; transform: scale(.2);
+    transition: opacity .6s var(--ease), transform .6s var(--ease);
+  }
+  nav a:hover::before, nav a[aria-current="page"]::before { opacity: 1; transform: none; }
+  @media (max-width: 560px) {
+    .brand { width: 116px; }
+    .en { display: none; }
+    .zh { font-size: 13px; letter-spacing: .24em; margin-right: -.24em; }
+  }
+</style>

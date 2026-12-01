@@ -1,0 +1,64 @@
+---
+import Logo from './Logo.astro';
+import { site, isPlaceholder } from '../data/site';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const year = new Date().getFullYear();
+const c = site.contact;
+const rows = [
+  { k: '微信', v: c.wechat },
+  { k: '电话', v: c.phone },
+  { k: '邮箱', v: c.email },
+  { k: '小红书', v: c.xiaohongshu },
+].filter((r) => r.v);
+---
+<footer class="site-footer">
+  <div class="wrap">
+    {!compact && <div class="top">
+      <div class="lead">
+        <p class="eyebrow"><span class="dot"></span>Contact</p>
+        <p class="say serif">准备开始一个家时，<br />不妨先聊聊。</p>
+        <a class="link" href="/contact/">联系方式 <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <dl class="ways">
+        {rows.map((r) => (
+          <div>
+            <dt>{r.k}</dt>
+            <dd class={isPlaceholder(r.v) ? 'ph' : ''}>{r.v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>}
+    <div class="bottom">
+      <a href="/" class="mark" aria-label="SoDesign 首页"><Logo variant="mark" /></a>
+      <p class="latin small">© {year} SoDesign · {site.cityEn}</p>
+      {site.icp && (
+        <a class={`small ${isPlaceholder(site.icp) ? 'ph' : ''}`} href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">{site.icp}</a>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: var(--space-2); border-top: 1px solid var(--line); }
+  .top {
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-1);
+    padding-block: var(--space-1);
+  }
+  .say { font-size: clamp(22px, 2.6vw, 34px); font-weight: 300; line-height: 1.7; letter-spacing: .12em; margin: 28px 0 36px; }
+  .ways { display: grid; gap: 18px; align-content: end; }
+  .ways div { display: grid; grid-template-columns: 5em 1fr; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+  dt { color: var(--fg-faint); font-size: 12px; letter-spacing: .2em; }
+  dd { font-size: 14px; }
+  .bottom {
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    padding-block: 28px 40px; border-top: 1px solid var(--line); color: var(--fg-faint);
+  }
+  .mark { width: 34px; color: var(--fg); }
+  .small { font-size: 11px; }
+  .bottom .small:last-child { margin-left: auto; }
+  @media (max-width: 820px) {
+    .top { grid-template-columns: 1fr; }
+    .bottom .small:last-child { margin-left: 0; }
+  }
+</style>

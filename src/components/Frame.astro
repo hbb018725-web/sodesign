@@ -1,0 +1,12 @@
+---
+// Logo 的「墙框」：上、左、下三面闭合，右墙只到 76%，下方留门。滚动进入视口时依次画出。
+interface Props { offset?: string; class?: string; reveal?: boolean }
+const { offset = '16px', class: cls = '', reveal = true } = Astro.props;
+---
+<div class={`frame ${cls}`} style={`--fo:${offset}`} data-reveal={reveal ? '' : undefined}>
+  <slot />
+  <span class="frame-line t" aria-hidden="true"></span>
+  <span class="frame-line l" aria-hidden="true"></span>
+  <span class="frame-line b" aria-hidden="true"></span>
+  <span class="frame-line r" aria-hidden="true"></span>
+</div>

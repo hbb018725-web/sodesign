@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, isPlaceholder } from '../data/site';
+const c = site.contact;
+const ways = [
+  { k: '微信', en: 'WeChat', v: c.wechat },
+  { k: '电话', en: 'Phone', v: c.phone, href: c.phone && !isPlaceholder(c.phone) ? `tel:${c.phone.replace(/\s/g, '')}` : '' },
+  { k: '邮箱', en: 'Email', v: c.email, href: c.email && !isPlaceholder(c.email) ? `mailto:${c.email}` : '' },
+  { k: '小红书', en: 'Xiaohongshu', v: c.xiaohongshu },
+  { k: '工作室', en: 'Studio', v: c.address },
+].filter((w) => w.v);
+const brief = [
+  { k: '房子', t: '城市与小区、户型、建筑面积' },
+  { k: '家人', t: '几口人同住，有没有老人、孩子或宠物' },
+  { k: '现状', t: '毛坯还是旧房翻新，大概什么时候交楼或动工' },
+  { k: '期待', t: '最在意的一两件事；喜欢的图片也可以直接发来' },
+];
+---
+<Base title="联系" description="联系 SoDesign，从一次聊天开始。" compactFooter>
+  <section class="wrap contact">
+    <div class="left">
+      <p class="eyebrow" data-reveal><span class="dot"></span>Contact</p>
+      <h1 class="serif" data-reveal>从一次聊天开始。</h1>
+      <p class="lead" data-reveal>不必准备太周全，想到哪里聊到哪里。加微信时请备注「住宅设计」。</p>
+      <p class="lead ph" data-reveal>〔可选：首次沟通是否收费、回复时间、接单区域与起接面积〕</p>
+      <div class="qr" data-reveal>
+        {c.wechatQr ? <img src={c.wechatQr} alt="微信二维码" width="180" height="180" /> : <div class="qr-ph">微信二维码</div>}
+        <p class="eyebrow">Scan · 扫码添加微信</p>
+      </div>
+    </div>
+    <div class="right">
+      <dl class="ways" data-reveal>
+        {ways.map((w) => (
+          <div>
+            <dt><span>{w.k}</span><span class="latin">{w.en}</span></dt>
+            <dd class={isPlaceholder(w.v) ? 'ph' : ''}>{w.href ? <a href={w.href}>{w.v}</a> : w.v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="brief" data-reveal>
+        <h2 class="serif">聊之前，可以先想想这几件事</h2>
+        <ol>
+          {brief.map((b, i) => (
+            <li><span class="latin n">{String(i + 1).padStart(2, '0')}</span><span class="serif k">{b.k}</span><span>{b.t}</span></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--space-1); padding-block: var(--space-1) 0; }
+  .left { display: grid; gap: 28px; align-content: start; }
+  h1 { font-size: clamp(32px, 4vw, 58px); font-weight: 300; letter-spacing: .16em; line-height: 1.5; }
+  .lead { color: var(--fg-soft); max-width: 24em; }
+  .qr { display: grid; gap: 14px; justify-items: start; margin-top: 24px; }
+  .qr img, .qr-ph { width: 180px; height: 180px; }
+  .qr-ph { display: grid; place-items: center; border: 1px dashed var(--line-strong); color: var(--fg-faint); font-size: 12px; letter-spacing: .2em; }
+  .right { display: grid; gap: var(--space-1); align-content: start; }
+  .ways div { display: grid; grid-template-columns: 9em 1fr; padding-block: 20px; border-top: 1px solid var(--line); align-items: baseline; }
+  .ways div:last-child { border-bottom: 1px solid var(--line); }
+  dt { display: grid; gap: 4px; font-size: 13px; letter-spacing: .2em; }
+  dt .latin { font-size: 9px; text-transform: uppercase; color: var(--fg-faint); }
+  dd { font-size: 17px; }
+  .brief { background: var(--surface); padding: clamp(24px, 4vw, 48px); display: grid; gap: 24px; }
+  .brief h2 { font-size: 18px; font-weight: 400; letter-spacing: .16em; }
+  .brief li { display: grid; grid-template-columns: 2.4em 3.4em 1fr; gap: 10px; padding-block: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--fg-soft); align-items: baseline; }
+  .n { font-size: 10px; color: var(--fg-faint); }
+  .k { color: var(--fg); font-size: 15px; letter-spacing: .1em; }
+  @media (max-width: 900px) {
+    .contact { grid-template-columns: 1fr; }
+    .ways div { grid-template-columns: 6em 1fr; }
+  }
+</style>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="1200" height="1200" fill="none">
+  <title>SoDesign Logo Mark</title>
+  <g id="SoDesign-Mark">
+    <!-- Open Floorplan Wall Frame (Entrance Gap at Bottom-Right) -->
+    <g id="logo-frame">
+      <path d="M 18 18 H 102 V 82 M 102 102 H 18 V 18" stroke="#F4F1EA" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+    </g>
+    <!-- Fluid Spatial Circulation Curve S -->
+    <g id="logo-S">
+      <path d="M 54 42 C 54 34 38 34 38 44 C 38 55 55 57 55 70 C 55 82 37 82 37 73" stroke="#F4F1EA" stroke-width="2.25" stroke-linecap="round"/>
+    </g>
+    <!-- Courtyard / Skylight Circle o -->
+    <g id="logo-o">
+      <circle cx="77" cy="64" r="14.5" stroke="#F4F1EA" stroke-width="2.05"/>
+    </g>
+    <!-- Walnut Clay Benchmark Point -->
+    <g id="logo-dot">
+      <circle cx="91" cy="31" r="3.2" fill="#C8C1B4"/>
+    </g>
+  </g>
+</svg>

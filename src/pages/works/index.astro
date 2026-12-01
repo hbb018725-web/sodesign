@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { projects } from '../../data/projects';
+import { isPlaceholder } from '../../data/site';
+import { img } from '../../lib/images';
+---
+<Base title="作品" description="SoDesign 住宅室内设计作品。">
+  <section class="wrap head">
+    <p class="eyebrow" data-reveal><span class="dot"></span>Works · {String(projects.length).padStart(2, '0')}</p>
+    <h1 class="serif" data-reveal>作品</h1>
+  </section>
+  <ol class="wrap index">
+    {projects.map((p, i) => {
+      const cover = img(p.slug, p.cover);
+      const get = (k: string) => p.meta.find((m) => m.k === k)?.v ?? '';
+      return (
+        <li data-reveal style={`--d:${i * 120}ms`}>
+          <a href={`/works/${p.slug}/`} class="item">
+            <span class="no latin">{p.no}</span>
+            <span class="name"><span class="serif zh">{p.name}</span><span class="latin en">{p.nameEn}</span></span>
+            <span class="sum">{p.summary}</span>
+            <span class={`type ${isPlaceholder(get('类型')) ? 'ph' : ''}`}>{get('类型')}</span>
+            <span class="thumb"><Pic img={cover} sizes="(min-width: 900px) 32vw, 100vw" ratio="16 / 9" alt="" /></span>
+          </a>
+        </li>
+      );
+    })}
+  </ol>
+</Base>
+<style>
+  .head { padding-block: var(--space-1); display: grid; gap: 20px; }
+  h1 { font-size: clamp(40px, 5vw, 72px); font-weight: 300; letter-spacing: .4em; }
+  .index { border-top: 1px solid var(--line-strong); }
+  .item {
+    display: grid; grid-template-columns: 4em 1.1fr 1.4fr .8fr 1.6fr; align-items: center; gap: 24px;
+    padding-block: 28px; border-bottom: 1px solid var(--line);
+  }
+  .no { font-size: 12px; color: var(--fg-faint); }
+  .name { display: grid; gap: 6px; }
+  .zh { font-size: clamp(30px, 3vw, 44px); font-weight: 300; letter-spacing: .24em; line-height: 1.1; }
+  .en { font-size: 10px; text-transform: uppercase; color: var(--fg-faint); }
+  .sum { color: var(--fg-soft); font-size: 14px; }
+  .type { font-size: 12px; letter-spacing: .2em; color: var(--fg-faint); }
+  .thumb { overflow: hidden; }
+  .thumb :global(img) { transition: opacity 900ms var(--ease), transform 2400ms var(--ease), filter 900ms var(--ease); filter: saturate(.85); }
+  .item:hover .thumb :global(img) { transform: scale(1.04); filter: none; }
+  @media (max-width: 900px) {
+    .item { grid-template-columns: 2.4em 1fr; gap: 14px 16px; }
+    .sum, .type { grid-column: 2; }
+    .thumb { grid-column: 1 / -1; grid-row: 1; }
+  }
+</style>

@@ -1,0 +1,373 @@
+{
+ "_comment": "源路径相对于 --src（原始素材目录，不进版本库）。drawings 的页码从 1 开始，在验收时补充。 zip/pdf 用的是别名，真实路径在 tools/sources.local.json（本地文件，不进版本库）。",
+ "widths": [
+  640,
+  1280,
+  1920,
+  2560
+ ],
+ "quality": 78,
+ "projects": {
+  "tongyan": {
+   "images": [
+    {
+     "id": "f1-living-1",
+     "zip": "tongyan-renders.zip",
+     "member": "一层5.31/客餐厅 (1).png",
+     "room": "客厅",
+     "floor": "一层"
+    },
+    {
+     "id": "f1-living-2",
+     "zip": "tongyan-renders.zip",
+     "member": "一层5.31/客餐厅 (2).png",
+     "room": "客厅",
+     "floor": "一层"
+    },
+    {
+     "id": "f1-living-3",
+     "zip": "tongyan-renders.zip",
+     "member": "一层5.31/客餐厅 (4).png",
+     "room": "客厅",
+     "floor": "一层"
+    },
+    {
+     "id": "f1-dining",
+     "zip": "tongyan-renders.zip",
+     "member": "一层5.31/客餐厅 (3).png",
+     "room": "餐厅",
+     "floor": "一层"
+    },
+    {
+     "id": "f1-kitchen",
+     "zip": "tongyan-renders.zip",
+     "member": "一层5.31/厨房 (2).png",
+     "room": "厨房",
+     "floor": "一层"
+    },
+    {
+     "id": "f1-study-1",
+     "zip": "tongyan-renders.zip",
+     "member": "一层5.31/书房 (2).png",
+     "room": "书房",
+     "floor": "一层"
+    },
+    {
+     "id": "f1-study-2",
+     "zip": "tongyan-renders.zip",
+     "member": "一层5.31/书房 (1).png",
+     "room": "书房",
+     "floor": "一层"
+    },
+    {
+     "id": "f1-stair-1",
+     "zip": "tongyan-renders.zip",
+     "member": "一层5.31/楼梯间 (4).png",
+     "room": "楼梯间",
+     "floor": "一层"
+    },
+    {
+     "id": "f1-stair-2",
+     "zip": "tongyan-renders.zip",
+     "member": "一层5.31/楼梯间 (1).png",
+     "room": "楼梯间",
+     "floor": "一层"
+    },
+    {
+     "id": "f2-elder-1",
+     "zip": "tongyan-renders.zip",
+     "member": "二层5.31/长辈房 (4).png",
+     "room": "长辈房",
+     "floor": "二层"
+    },
+    {
+     "id": "f2-elder-2",
+     "zip": "tongyan-renders.zip",
+     "member": "二层5.31/长辈房 (1).png",
+     "room": "长辈房",
+     "floor": "二层"
+    },
+    {
+     "id": "f2-bath",
+     "zip": "tongyan-renders.zip",
+     "member": "二层5.31/套卫 (1).png",
+     "room": "套卫",
+     "floor": "二层"
+    },
+    {
+     "id": "f2-bar",
+     "zip": "tongyan-renders.zip",
+     "member": "二层5.31/二层水吧.png",
+     "room": "水吧",
+     "floor": "二层"
+    },
+    {
+     "id": "f2-kid-a-1",
+     "zip": "tongyan-renders.zip",
+     "member": "二层5.31/小孩房A (1).png",
+     "room": "小孩房",
+     "floor": "二层"
+    },
+    {
+     "id": "f2-kid-a-2",
+     "zip": "tongyan-renders.zip",
+     "member": "二层5.31/小孩房A (3).png",
+     "room": "小孩房",
+     "floor": "二层"
+    },
+    {
+     "id": "f2-kid-b",
+     "zip": "tongyan-renders.zip",
+     "member": "二层5.31/小孩房B.png",
+     "room": "小孩房",
+     "floor": "二层"
+    },
+    {
+     "id": "f3-master-1",
+     "zip": "tongyan-renders.zip",
+     "member": "三层5.31/主卧（鱼骨拼） (3).png",
+     "room": "主卧",
+     "floor": "三层"
+    },
+    {
+     "id": "f3-master-2",
+     "zip": "tongyan-renders.zip",
+     "member": "三层5.31/主卧（鱼骨拼） (4).png",
+     "room": "主卧",
+     "floor": "三层"
+    },
+    {
+     "id": "f3-master-3",
+     "zip": "tongyan-renders.zip",
+     "member": "三层5.31/主卧（鱼骨拼） (2).png",
+     "room": "主卧",
+     "floor": "三层"
+    },
+    {
+     "id": "f3-dressing",
+     "zip": "tongyan-renders.zip",
+     "member": "三层5.31/主卧（工字拼） (2).png",
+     "room": "衣帽间",
+     "floor": "三层"
+    },
+    {
+     "id": "f3-bath",
+     "zip": "tongyan-renders.zip",
+     "member": "三层5.31/主卫 (1).png",
+     "room": "主卫",
+     "floor": "三层"
+    },
+    {
+     "id": "f3-tea",
+     "zip": "tongyan-renders.zip",
+     "member": "三层5.31/书房 (1).png",
+     "room": "书房",
+     "floor": "三层"
+    },
+    {
+     "id": "f3-study",
+     "zip": "tongyan-renders.zip",
+     "member": "三层5.31/书房 (2).png",
+     "room": "书房",
+     "floor": "三层"
+    },
+    {
+     "id": "f3-kid",
+     "zip": "tongyan-renders.zip",
+     "member": "三层5.31/儿童房2.png",
+     "room": "儿童房",
+     "floor": "三层"
+    },
+    {
+     "id": "cmp-herring-1",
+     "zip": "tongyan-renders.zip",
+     "member": "三层5.31/主卧（鱼骨拼） (1).png",
+     "room": "主卧",
+     "floor": "三层"
+    },
+    {
+     "id": "cmp-brick-1",
+     "zip": "tongyan-renders.zip",
+     "member": "三层5.31/主卧（工字拼） (5).png",
+     "room": "主卧",
+     "floor": "三层"
+    },
+    {
+     "id": "cmp-brick-2",
+     "zip": "tongyan-renders.zip",
+     "member": "三层5.31/主卧（工字拼） (8).png",
+     "room": "主卧",
+     "floor": "三层"
+    }
+   ],
+   "drawings": [
+    {
+     "id": "plan-1f",
+     "pdf": "tongyan-drawings.pdf",
+     "page": 1,
+     "room": "一层",
+     "rotate": 270,
+     "crop": [
+      0.03,
+      0.19,
+      0.955,
+      0.77
+     ]
+    },
+    {
+     "id": "plan-2f",
+     "pdf": "tongyan-drawings.pdf",
+     "page": 13,
+     "room": "二层",
+     "rotate": 270,
+     "crop": [
+      0.11,
+      0.22,
+      0.85,
+      0.78
+     ]
+    },
+    {
+     "id": "plan-3f",
+     "pdf": "tongyan-drawings.pdf",
+     "page": 24,
+     "room": "三层",
+     "rotate": 270,
+     "crop": [
+      0.11,
+      0.22,
+      0.85,
+      0.78
+     ]
+    },
+    {
+     "id": "plan-roof",
+     "pdf": "tongyan-drawings.pdf",
+     "page": 35,
+     "room": "天面",
+     "rotate": 270,
+     "crop": [
+      0.11,
+      0.22,
+      0.85,
+      0.78
+     ]
+    }
+   ]
+  },
+  "heguang": {
+   "images": [
+    {
+     "id": "living-1",
+     "file": "2/微信图片_2026-12-01_115237_593.png",
+     "room": "客厅"
+    },
+    {
+     "id": "living-2",
+     "file": "2/微信图片_2026-12-01_115232_009.png",
+     "room": "客厅"
+    },
+    {
+     "id": "dining",
+     "file": "2/微信图片_2026-12-01_115242_199.png",
+     "room": "餐厅"
+    },
+    {
+     "id": "entry",
+     "file": "2/微信图片_2026-12-01_115246_950.png",
+     "room": "玄关"
+    },
+    {
+     "id": "kitchen",
+     "file": "2/微信图片_2026-12-01_115250_427.png",
+     "room": "厨房"
+    }
+   ],
+   "drawings": [
+    {
+     "id": "plan",
+     "pdf": "heguang-drawings.pdf",
+     "page": 3,
+     "room": "平面布置",
+     "rotate": 270,
+     "crop": [
+      0.15,
+      0.07,
+      0.855,
+      0.895
+     ]
+    }
+   ]
+  },
+  "linyin": {
+   "images": [
+    {
+     "id": "living-1",
+     "file": "3/微信图片_2026-12-01_115409_982.png",
+     "room": "客厅"
+    },
+    {
+     "id": "living-2",
+     "file": "3/微信图片_2026-12-01_115421_493.png",
+     "room": "客厅"
+    },
+    {
+     "id": "living-3",
+     "file": "3/微信图片_2026-12-01_115417_709.png",
+     "room": "客厅"
+    },
+    {
+     "id": "living-4",
+     "file": "3/微信图片_2026-12-01_115413_775.png",
+     "room": "客厅"
+    },
+    {
+     "id": "dining-1",
+     "file": "3/微信图片_2026-12-01_115358_668.png",
+     "room": "餐厨"
+    },
+    {
+     "id": "dining-2",
+     "file": "3/微信图片_2026-12-01_115402_480.png",
+     "room": "餐厨"
+    },
+    {
+     "id": "dining-3",
+     "file": "3/微信图片_2026-12-01_115406_398.png",
+     "room": "餐厨"
+    },
+    {
+     "id": "dining-4",
+     "file": "3/微信图片_2026-12-01_115425_138.png",
+     "room": "餐厨"
+    },
+    {
+     "id": "kitchen-1",
+     "file": "3/微信图片_2026-12-01_115432_858.png",
+     "room": "餐厨"
+    },
+    {
+     "id": "kitchen-2",
+     "file": "3/微信图片_2026-12-01_115436_573.png",
+     "room": "餐厨"
+    },
+    {
+     "id": "passage-1",
+     "file": "3/微信图片_2026-12-01_115429_410.png",
+     "room": "过渡空间"
+    },
+    {
+     "id": "passage-2",
+     "file": "3/微信图片_2026-12-01_115444_361.png",
+     "room": "过渡空间"
+    },
+    {
+     "id": "passage-3",
+     "file": "3/微信图片_2026-12-01_115448_414.png",
+     "room": "过渡空间"
+    }
+   ],
+   "drawings": []
+  }
+ }
+}

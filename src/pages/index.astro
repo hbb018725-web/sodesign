@@ -1,0 +1,313 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Frame from '../components/Frame.astro';
+import { projects } from '../data/projects';
+import { site, isPlaceholder } from '../data/site';
+import { img, drawings } from '../lib/images';
+
+const hero = img('heguang', 'living-1');
+const principles = [
+  {
+    ch: '光', en: 'Light',
+    text: '屋子不必太亮，光有深浅就好。灯藏在梁间与柜底，日光穿过纱帘、格栅和玻璃砖，才落到墙上和人身上。',
+    pic: img('linyin', 'passage-1'), pos: '30% 50%',
+  },
+  {
+    ch: '材', en: 'Material',
+    text: '木、石、纸、布。少做多余的覆饰，让材料原本的颜色和纹理，留在手能碰到的地方。',
+    pic: img('heguang', 'entry'), pos: '78% 50%',
+  },
+  {
+    ch: '间', en: 'Ma',
+    text: '一条走廊、一扇朝向院子的窗、一块不摆家具的空地——人走过、停下、转身，都需要这些余地。',
+    pic: img('tongyan', 'f1-study-1'), pos: '62% 50%',
+  },
+];
+const steps = [
+  { n: '01', zh: '倾听', en: 'Listen', t: '量房，聊住在这里的人和各自的习惯。' },
+  { n: '02', zh: '布局', en: 'Plan', t: '先把动线和光理顺，再谈风格。' },
+  { n: '03', zh: '呈现', en: 'Render', t: '效果图与〔材料样板〕，一起确认质感。' },
+  { n: '04', zh: '图纸', en: 'Drawings', t: '〔全套〕施工图，〔把尺寸、收口节点与灯位逐一落图〕。' },
+  { n: '05', zh: '陪伴', en: 'On Site', t: '〔施工阶段的配合方式，待设计师确认〕' },
+];
+const plan = drawings('heguang')[0] ?? drawings('tongyan')[0];
+const d = site.designer;
+---
+<Base>
+  <!-- ── 第一屏：画框里的一间屋 ─────────────────── -->
+  <section class="hero wrap" aria-label="SoDesign">
+    <div class="hero-pic">
+      <Frame offset="clamp(10px, 1.4vw, 20px)">
+        <Pic img={hero} eager sizes="(min-width: 900px) 78vw, 100vw" class="hero-img" alt="和光：樱桃木与纸灯的客厅" />
+      </Frame>
+      <p class="hero-credit eyebrow" data-reveal style="--d:900ms">
+        <span class="dot"></span>01 / 和光 · Softened Light
+      </p>
+    </div>
+    <div class="hero-words" data-reveal style="--d:500ms">
+      <h1 class="vertical hero-line">{site.tagline}</h1>
+      <p class="hero-sub">
+        <span class="latin">Residential Interiors</span>
+        <span class="serif">住宅室内设计 · {site.city}</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ── 序 ─────────────────────────────── -->
+  <section class="prologue wrap">
+    <p class="eyebrow" data-reveal><span class="dot"></span>Prologue · 序</p>
+    <div class="prologue-body">
+      <p class="serif big" data-reveal>
+        好的住宅，往往是安静的。<br />
+        它不急着被看见，只在光线移过墙面、<br class="br-lg" />手碰到木头、一家人坐下吃饭的时候，<br class="br-lg" />才慢慢显出好来。
+      </p>
+      <p class="small" data-reveal style="--d:200ms">
+        SoDesign 是一间专注住宅的室内设计工作室。从平面布置开始，一路做到灯位与木饰面的收口：把日子里用得上的东西放稳，把多余的拿走。
+      </p>
+    </div>
+  </section>
+
+  <!-- ── 作品 ─────────────────────────────── -->
+  <section class="works" aria-labelledby="works-h">
+    <div class="wrap section-head">
+      <p class="eyebrow" data-reveal><span class="dot"></span>Selected Works</p>
+      <h2 id="works-h" class="serif" data-reveal>作品</h2>
+    </div>
+    {projects.map((p, i) => {
+      const cover = img(p.slug, p.homeCover ?? p.cover);
+      const detail = img(p.slug, p.detail);
+      const type = p.meta.find((m) => m.k === '类型')?.v ?? '';
+      return (
+        <article class={`work wrap ${i % 2 ? 'is-flip' : ''}`}>
+          <a href={`/works/${p.slug}/`} class="work-main" aria-label={`查看项目：${p.name} ${p.nameEn}`}>
+            <Frame offset="14px">
+              <Pic img={cover} sizes="(min-width: 900px) 62vw, 100vw" class="work-cover" />
+            </Frame>
+          </a>
+          <div class="work-text" data-reveal style="--d:200ms">
+            <p class="work-no latin">{p.no}</p>
+            <h3 class="work-name">
+              <a href={`/works/${p.slug}/`}>
+                <span class="serif zh">{p.name}</span>
+                <span class="latin en">{p.nameEn}</span>
+              </a>
+            </h3>
+            <p class="work-sum">{p.summary}</p>
+            <p class={`work-type ${isPlaceholder(type) ? 'ph' : ''}`}>{type}</p>
+            <a class="link" href={`/works/${p.slug}/`}>查看项目 <span class="arrow" aria-hidden="true">→</span></a>
+            <a href={`/works/${p.slug}/`} class="work-detail" tabindex="-1" aria-hidden="true">
+              <Pic img={detail} sizes="240px" ratio="4 / 5" alt="" />
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <!-- ── 理念 ─────────────────────────────── -->
+  <section class="philosophy wrap" aria-labelledby="ph-h">
+    <div class="ph-quote" data-reveal>
+      <p class="eyebrow"><span class="dot"></span>Philosophy</p>
+      <h2 id="ph-h" class="visually-hidden">理念</h2>
+      <blockquote class="vertical quote">
+        <p>凿户牖以为室，</p>
+        <p>当其无，有室之用。</p>
+      </blockquote>
+      <p class="cite">——《道德经》第十一章</p>
+      <p class="ph-note">开出门窗的那一块「空」，屋子才能住人。<br />Logo 右侧留出的那道口，就是这扇门。</p>
+    </div>
+    <ol class="ph-list">
+      {principles.map((pr, i) => (
+        <li class="ph-item" data-reveal style={`--d:${i * 160}ms`}>
+          <Pic img={pr.pic} ratio="3 / 4" position={pr.pos} sizes="(min-width: 900px) 22vw, 100vw" alt="" />
+          <div class="ph-cap">
+            <p class="ph-ch serif">{pr.ch}<span class="latin">{pr.en}</span></p>
+            <p class="ph-t">{pr.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ── 从一根线开始 ───────────────────────── -->
+  <section class="process wrap" aria-labelledby="pr-h">
+    <div class="pr-head">
+      <p class="eyebrow" data-reveal><span class="dot"></span>Process</p>
+      <h2 id="pr-h" class="serif" data-reveal>从一根线开始</h2>
+      <p class="pr-lead" data-reveal>效果图定方向，施工图决定房子怎么落地。</p>
+    </div>
+    {plan && (
+      <figure class="pr-plan" data-reveal>
+        <div class="drawing">
+          <Pic img={plan} sizes="(min-width: 900px) 50vw, 100vw" zoom={false} alt="平面布置图节选" />
+        </div>
+        <figcaption class="eyebrow">Fixture &amp; Furnishing Plan · 平面布置图节选</figcaption>
+      </figure>
+    )}
+    <ol class="pr-steps">
+      {steps.map((s, i) => (
+        <li data-reveal style={`--d:${i * 90}ms`}>
+          <span class="latin n">{s.n}</span>
+          <span class="serif zh">{s.zh}</span>
+          <span class="latin en">{s.en}</span>
+          <span class="t">{s.t.split(/(〔.*?〕)/).filter(Boolean).map((seg) => isPlaceholder(seg) ? <span class="ph">{seg}</span> : seg)}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ── 设计师 ─────────────────────────────── -->
+  <section class="person wrap" aria-labelledby="person-h">
+    <div class="portrait" data-reveal>
+      {d.portrait ? (
+        <img src={d.portrait} alt={d.name} loading="lazy" />
+      ) : (
+        <div class="portrait-ph"><span>设计师照片<br /><small>竖幅 4:5 · 自然光 · 素墙背景</small></span></div>
+      )}
+    </div>
+    <div class="person-text" data-reveal style="--d:200ms">
+      <p class="eyebrow"><span class="dot"></span>Designer</p>
+      <h2 id="person-h" class="serif">
+        <span class={isPlaceholder(d.name) ? 'ph' : ''}>{d.name}</span>
+        <small class="latin">{d.nameEn}</small>
+      </h2>
+      <p class="role">{d.role}</p>
+      <p class={isPlaceholder(d.bio[0]) ? 'ph' : ''}>{d.bio[0]}</p>
+      <a class="link" href="/about/">关于设计师 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* 第一屏 */
+  .hero {
+    display: grid; grid-template-columns: 1fr auto; gap: clamp(20px, 4vw, 72px);
+    align-items: stretch;
+    min-height: calc(100svh - var(--header-h));
+    padding-block: clamp(20px, 3vw, 40px) clamp(40px, 5vw, 64px);
+  }
+  .hero-pic { align-self: center; }
+  .hero-pic :global(.hero-img) { aspect-ratio: 16 / 9 !important; max-height: calc(100svh - var(--header-h) - 150px); width: 100%; }
+  .hero-credit { margin-top: clamp(24px, 2.4vw, 36px); }
+  .hero-words { display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding-block: 8px; }
+  .hero-line { font-size: clamp(22px, 2.3vw, 34px); color: var(--fg); }
+  .hero-sub { display: flex; flex-direction: column; align-items: center; gap: 10px; writing-mode: vertical-rl; }
+  .hero-sub .latin { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--fg-faint); }
+  .hero-sub .serif { font-size: 12px; letter-spacing: .4em; color: var(--fg-soft); }
+
+  /* 序 */
+  .prologue { display: grid; grid-template-columns: 1fr 2.2fr; gap: var(--space-1); padding-block: var(--space-2); }
+  .prologue > .eyebrow { align-self: start; padding-top: 1.1em; }
+  .prologue-body { display: grid; gap: 40px; max-width: 46em; }
+  .big { font-size: clamp(22px, 2.5vw, 36px); font-weight: 300; line-height: 1.85; letter-spacing: .1em; }
+  .small { color: var(--fg-soft); max-width: 34em; }
+  .br-lg { display: none; }
+  @media (min-width: 900px) { .br-lg { display: inline; } }
+
+  /* 作品 */
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: var(--space-1); border-bottom: 1px solid var(--line); margin-bottom: var(--space-1); }
+  .section-head h2 { font-size: 15px; font-weight: 400; letter-spacing: .5em; }
+  .work {
+    display: grid; grid-template-columns: 7fr 3fr; gap: clamp(32px, 6vw, 110px);
+    align-items: end; margin-bottom: var(--space-2);
+  }
+  .work.is-flip { grid-template-columns: 3fr 7fr; }
+  .work.is-flip .work-main { order: 2; }
+  .work-main { display: block; }
+  .work-main :global(.pic img) { transition: opacity 900ms var(--ease), transform 2400ms var(--ease); }
+  .work-main:hover :global(.pic img) { transform: scale(1.025); }
+  .work-text { display: grid; gap: 18px; align-content: end; position: relative; }
+  .work-no { font-size: 13px; font-weight: 300; color: var(--fg-faint); }
+  .work-name a { display: grid; gap: 8px; }
+  .work-name .zh { font-size: clamp(40px, 5vw, 76px); font-weight: 300; letter-spacing: .2em; line-height: 1.1; }
+  .work-name .en { font-size: 12px; text-transform: uppercase; color: var(--fg-soft); }
+  .work-sum { color: var(--fg-soft); max-width: 20em; }
+  .work-type { font-size: 12px; letter-spacing: .2em; color: var(--fg-faint); }
+  .work-detail { display: block; width: min(180px, 60%); margin-top: 32px; }
+  .is-flip .work-detail { margin-left: auto; }
+
+  /* 理念 */
+  .philosophy {
+    display: grid; grid-template-columns: minmax(220px, 1fr) 3fr; gap: var(--space-1);
+    padding-block: var(--space-2); border-top: 1px solid var(--line);
+  }
+  .ph-quote { display: grid; gap: 28px; align-content: start; justify-items: start; }
+  .quote { font-size: clamp(22px, 2.2vw, 30px); margin: 12px 0 0; }
+  .quote p + p { margin-block-start: .7em; }
+  .quote p:last-child { padding-block-start: 2.8em; }
+  .cite { font-size: 12px; color: var(--fg-faint); letter-spacing: .16em; }
+  .ph-note { font-size: 13px; color: var(--fg-soft); }
+  .ph-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 48px); }
+  .ph-item:nth-child(2) { margin-top: var(--space-1); }
+  .ph-item:nth-child(3) { margin-top: calc(var(--space-1) * 2); }
+  .ph-cap { padding-top: 24px; display: grid; gap: 12px; }
+  .ph-ch { font-size: 34px; font-weight: 300; display: flex; align-items: baseline; gap: 16px; }
+  .ph-ch .latin { font-size: 11px; text-transform: uppercase; color: var(--fg-faint); }
+  .ph-t { font-size: 14px; color: var(--fg-soft); }
+
+  /* 从一根线开始 */
+  .process {
+    display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--space-1) clamp(32px, 6vw, 110px);
+    padding-block: var(--space-2); border-top: 1px solid var(--line);
+  }
+  .pr-head { display: grid; gap: 24px; align-content: start; }
+  .pr-head h2 { font-size: clamp(28px, 3.2vw, 46px); font-weight: 300; letter-spacing: .2em; }
+  .pr-lead { color: var(--fg-soft); max-width: 22em; }
+  .pr-plan { grid-row: span 2; display: grid; gap: 16px; }
+  .drawing { background: var(--drawing-bg); padding: clamp(16px, 3vw, 40px); }
+  .drawing :global(.pic) { background: transparent !important; }
+  .drawing :global(img) { mix-blend-mode: multiply; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .drawing :global(img) { filter: invert(.9) sepia(.15); mix-blend-mode: screen; }
+  }
+  .pr-steps { display: grid; align-content: end; }
+  .pr-steps li {
+    display: grid; grid-template-columns: 3em 4em 6em 1fr; align-items: baseline; gap: 12px;
+    padding-block: 18px; border-top: 1px solid var(--line);
+  }
+  .pr-steps li:last-child { border-bottom: 1px solid var(--line); }
+  .n { font-size: 11px; color: var(--fg-faint); }
+  .pr-steps .zh { font-size: 17px; letter-spacing: .2em; }
+  .pr-steps .en { font-size: 10px; text-transform: uppercase; color: var(--fg-faint); }
+  .pr-steps .t { font-size: 13px; color: var(--fg-soft); }
+
+  /* 设计师 */
+  .person {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(32px, 6vw, 110px); align-items: end;
+    padding-block: var(--space-2) 0; border-top: 1px solid var(--line);
+  }
+  .portrait { max-width: 420px; }
+  .portrait img, .portrait-ph { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+  .portrait-ph {
+    display: grid; place-items: center; text-align: center; border: 1px dashed var(--line-strong);
+    color: var(--fg-faint); font-size: 13px; letter-spacing: .2em; line-height: 2.2;
+  }
+  .portrait-ph small { font-size: 11px; letter-spacing: .1em; }
+  .person-text { display: grid; gap: 22px; max-width: 34em; }
+  .person-text h2 { font-size: clamp(30px, 3.4vw, 48px); font-weight: 300; letter-spacing: .16em; display: grid; gap: 10px; }
+  .person-text h2 small { font-size: 12px; text-transform: uppercase; color: var(--fg-faint); }
+  .role { font-size: 12px; letter-spacing: .3em; color: var(--fg-faint); }
+
+  /* 窄屏 */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr auto; min-height: auto; gap: 16px; padding-top: 12px; }
+    .hero-pic :global(.hero-img) { aspect-ratio: 3 / 4 !important; max-height: 72svh; }
+    .hero-pic :global(.hero-img img) { object-position: 38% 50%; }
+    .hero-line { font-size: 20px; }
+    .hero-sub .latin { display: none; }
+    .prologue { grid-template-columns: 1fr; gap: 32px; }
+    .work, .work.is-flip { grid-template-columns: 1fr; gap: 36px; }
+    .work.is-flip .work-main { order: 0; }
+    .work-detail { display: none; }
+    .philosophy { grid-template-columns: 1fr; }
+    .ph-list { grid-template-columns: 1fr; gap: 56px; }
+    .ph-item:nth-child(n) { margin-top: 0; }
+    .ph-item :global(.pic) { aspect-ratio: 4 / 3 !important; }
+    .process { grid-template-columns: 1fr; }
+    .pr-plan { grid-row: auto; }
+    .pr-steps li { grid-template-columns: 2.4em 3.6em 1fr; }
+    .pr-steps .en { display: none; }
+    .person { grid-template-columns: 1fr; }
+  }
+</style>

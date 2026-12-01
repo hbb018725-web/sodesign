@@ -1,0 +1,345 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Frame from '../../components/Frame.astro';
+import Compare from '../../components/Compare.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import { projects, type Project } from '../../data/projects';
+import { isPlaceholder } from '../../data/site';
+import { img, drawings } from '../../lib/images';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, next: projects[(i + 1) % projects.length] },
+  }));
+}
+interface Props { p: Project; next: Project }
+const { p, next } = Astro.props;
+
+const cover = img(p.slug, p.cover);
+const plans = drawings(p.slug);
+const nextCover = img(next.slug, next.cover);
+const total = new Set([
+  p.cover,
+  ...p.chapters.flatMap((c) => c.rows.flatMap((r) => r.ids as string[])),
+  ...(p.compare?.pairs.flatMap((x) => [x.a, x.b]) ?? []),
+]).size;
+
+const sizesFor: Record<string, string> = {
+  full: '(min-width: 1680px) 1460px, 92vw',
+  'wide-l': '(min-width: 900px) 74vw, 100vw',
+  'wide-r': '(min-width: 900px) 74vw, 100vw',
+  pair: '(min-width: 900px) 46vw, 100vw',
+  trio: '(min-width: 900px) 30vw, 100vw',
+};
+const chapterId = (i: number) => `ch-${i + 1}`;
+---
+<Base title={`${p.name} ${p.nameEn}`} description={`${p.name}：${p.summary}`} ogImage={cover.srcset[1]?.src ?? cover.src}>
+  <article class="case">
+    <!-- 封面 -->
+    <header class="cover wrap">
+      <div class="cover-title" data-reveal>
+        <p class="eyebrow"><a href="/works/">Works</a><span class="dot"></span>{p.no}</p>
+        <h1>
+          <span class="vertical zh">{p.name}</span>
+          <span class="latin en">{p.nameEn}</span>
+        </h1>
+        {p.kana && <p class="kana serif">{p.kana}</p>}
+      </div>
+      <div class="cover-pic">
+        <Frame offset="clamp(10px, 1.2vw, 18px)">
+          <Pic img={cover} eager zoom sizes="(min-width: 900px) 76vw, 100vw" />
+        </Frame>
+      </div>
+    </header>
+
+    <!-- 档案与开篇 -->
+    <section class="dossier wrap">
+      <dl class="meta" data-reveal>
+        {p.meta.filter((m) => m.v).map((m) => (
+          <div><dt>{m.k}</dt><dd class={isPlaceholder(m.v) ? 'ph' : ''}>{m.v}</dd></div>
+        ))}
+        <div><dt>图像</dt><dd>设计效果图 · {total} 张</dd></div>
+      </dl>
+      <div class="intro">
+        {p.intro.map((t, i) => (
+          <p class={i === 0 ? 'serif lead' : ''} data-reveal style={`--d:${i * 120}ms`}>{t}</p>
+        ))}
+        {p.notes && (
+          <ul class="notes" data-reveal>
+            {p.notes.map((n) => (<li><span class="serif k">{n.k}</span><span class="v">{n.v}</span></li>))}
+          </ul>
+        )}
+      </div>
+    </section>
+
+    <!-- 章节目录（多章时出现，吸顶） -->
+    {p.chapters.length > 1 && (
+      <nav class="toc" aria-label="章节" data-toc>
+        <ol class="wrap">
+          {p.chapters.map((c, i) => (
+            <li><a href={`#${chapterId(i)}`}><span class="latin">{String(i + 1).padStart(2, '0')}</span>{c.title}</a></li>
+          ))}
+          {p.compare && <li><a href="#compare"><span class="latin">{String(p.chapters.length + 1).padStart(2, '0')}</span>方案对比</a></li>}
+          {plans.length > 0 && <li><a href="#drawings"><span class="latin">{String(p.chapters.length + (p.compare ? 2 : 1)).padStart(2, '0')}</span>图纸</a></li>}
+        </ol>
+      </nav>
+    )}
+
+    <!-- 章节 -->
+    {p.chapters.map((c, ci) => (
+      <section class="chapter wrap" id={chapterId(ci)} aria-labelledby={`${chapterId(ci)}-h`}>
+        <header class="ch-head" data-reveal>
+          <span class="latin ch-no">{String(ci + 1).padStart(2, '0')}</span>
+          <h2 id={`${chapterId(ci)}-h`} class="serif">{c.title}</h2>
+          <span class="latin ch-en">{c.titleEn}</span>
+          {c.lead && <p class="ch-lead">{c.lead}</p>}
+        </header>
+        {c.rows.map((r) => (
+          <figure class={`row row-${r.layout}`} data-reveal>
+            <div class="row-pics">
+              {r.ids.map((id) => {
+                const im = img(p.slug, id);
+                return <Pic img={im} zoom sizes={sizesFor[r.layout]} caption={`${im.floor ? im.floor + ' · ' : ''}${im.room}`} />;
+              })}
+            </div>
+            {r.caption && <figcaption>{r.caption}</figcaption>}
+          </figure>
+        ))}
+      </section>
+    ))}
+
+    <!-- 方案对比 -->
+    {p.compare && (
+      <section class="compare wrap" id="compare" aria-labelledby="cmp-h">
+        <header class="ch-head" data-reveal>
+          <span class="latin ch-no">{String(p.chapters.length + 1).padStart(2, '0')}</span>
+          <h2 id="cmp-h" class="serif">{p.compare.title}</h2>
+          <span class="latin ch-en">Two Floors, One Room</span>
+          <p class="ch-lead">{p.compare.lead}</p>
+        </header>
+        <div class="cmp-list">
+          {p.compare.pairs.map((pr) => (
+            <div data-reveal>
+              <Compare a={img(p.slug, pr.a)} b={img(p.slug, pr.b)} labelA={p.compare!.labelA} labelB={p.compare!.labelB} caption={pr.caption} />
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- 图纸 -->
+    {plans.length > 0 && (
+      <section class="plans wrap" id="drawings" aria-labelledby="dw-h">
+        <header class="ch-head" data-reveal>
+          <span class="latin ch-no">{String(p.chapters.length + (p.compare ? 2 : 1)).padStart(2, '0')}</span>
+          <h2 id="dw-h" class="serif">图纸</h2>
+          <span class="latin ch-en">Drawings</span>
+          {p.drawingsLead && <p class="ch-lead">{p.drawingsLead}</p>}
+        </header>
+        <div class="tabs" data-tabs>
+          {plans.length > 1 && (
+            <div class="tab-list" role="tablist" aria-label="图纸" hidden>
+              {plans.map((d, i) => (
+                <button role="tab" id={`tab-${d.id}`} aria-controls={`panel-${d.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{d.room}</button>
+              ))}
+            </div>
+          )}
+          {plans.map((d) => (
+            <div class="tab-panel drawing" role={plans.length > 1 ? 'tabpanel' : undefined} id={`panel-${d.id}`} aria-labelledby={plans.length > 1 ? `tab-${d.id}` : undefined}>
+              {plans.length > 1 && <p class="panel-label">{d.room}</p>}
+              <Pic img={d} zoom sizes="(min-width: 1200px) 1100px, 100vw" caption={`${p.name} · ${d.room}`} alt={`${d.room}平面布置图`} />
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <p class="disclaimer wrap" data-reveal>本页图像均为设计效果图，实际完成效果以现场为准。项目信息已做匿名处理。</p>
+
+    <!-- 下一个 -->
+    <a class="next wrap" href={`/works/${next.slug}/`}>
+      <span class="eyebrow"><span class="dot"></span>Next · {next.no}</span>
+      <span class="next-name">
+        <span class="serif zh">{next.name}</span>
+        <span class="latin en">{next.nameEn}</span>
+      </span>
+      <span class="next-pic"><Pic img={nextCover} sizes="(min-width: 900px) 40vw, 100vw" ratio="16 / 9" alt="" /></span>
+    </a>
+  </article>
+  <Lightbox />
+</Base>
+
+<script>
+  // 图纸标签页
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    if (!tabs.length) return;
+    root.querySelector<HTMLElement>('.tab-list')!.hidden = false;
+    root.classList.add('is-tabbed');
+    const select = (t: HTMLButtonElement, focus = true) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(x.getAttribute('aria-controls')!);
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) t.focus();
+    };
+    select(tabs[0], false);
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+        if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
+      });
+    });
+  });
+
+  // 章节目录：当前章节高亮
+  const toc = document.querySelector<HTMLElement>('[data-toc]');
+  if (toc && 'IntersectionObserver' in window) {
+    const links = new Map<string, HTMLAnchorElement>();
+    toc.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => links.set(a.hash.slice(1), a));
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          const a = links.get(e.target.id);
+          if (a) {
+            a.setAttribute('aria-current', 'true');
+            const ol = a.closest('ol')!;
+            ol.scrollTo({ left: a.offsetLeft - ol.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
+          }
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    links.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  }
+</script>
+
+<style>
+  /* 封面 */
+  .cover {
+    display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 5vw, 96px);
+    align-items: stretch; padding-block: clamp(24px, 4vw, 56px) var(--space-1);
+  }
+  .cover-title { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .cover-title h1 { display: flex; align-items: flex-start; gap: 18px; margin: 0; }
+  .cover-title .zh { font-size: clamp(48px, 6.4vw, 104px); letter-spacing: .3em; font-weight: 300; line-height: 1; }
+  .cover-title .en { writing-mode: vertical-rl; font-size: 11px; text-transform: uppercase; color: var(--fg-soft); }
+  .kana { writing-mode: vertical-rl; font-size: 13px; letter-spacing: .3em; color: var(--fg-faint); max-height: 22em; }
+  .cover-pic { align-self: center; }
+
+  /* 档案 */
+  .dossier {
+    display: grid; grid-template-columns: minmax(220px, 1fr) 2.2fr; gap: var(--space-1);
+    padding-block: var(--space-1) var(--space-2);
+  }
+  .meta { display: grid; align-content: start; }
+  .meta div { display: grid; grid-template-columns: 4.5em 1fr; padding-block: 13px; border-top: 1px solid var(--line); font-size: 13px; }
+  .meta div:last-child { border-bottom: 1px solid var(--line); }
+  dt { color: var(--fg-faint); letter-spacing: .2em; }
+  .intro { display: grid; gap: 22px; max-width: 40em; color: var(--fg-soft); }
+  .lead { font-size: clamp(22px, 2.4vw, 32px); font-weight: 300; line-height: 1.75; letter-spacing: .1em; color: var(--fg); margin-bottom: 10px; }
+  .notes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 28px; background: var(--line); border: 1px solid var(--line); }
+  .notes li { background: var(--bg); padding: 18px 16px; display: grid; gap: 8px; }
+  .notes .k { font-size: 22px; font-weight: 300; color: var(--fg); }
+  .notes .v { font-size: 12px; line-height: 1.7; }
+
+  /* 目录 */
+  .toc {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-block: 1px solid var(--line);
+  }
+  .toc ol { display: flex; gap: clamp(20px, 4vw, 56px); overflow-x: auto; scrollbar-width: none; }
+  .toc ol::-webkit-scrollbar { display: none; }
+  .toc a { display: flex; align-items: baseline; gap: 10px; padding-block: 16px; font-size: 13px; letter-spacing: .16em; white-space: nowrap; color: var(--fg-soft); position: relative; transition: color .4s var(--ease); }
+  .toc a .latin { font-size: 10px; color: var(--fg-faint); }
+  .toc a[aria-current], .toc a:hover { color: var(--fg); }
+  .toc a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--fg); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+  .toc a[aria-current]::after { transform: none; }
+
+  /* 章节 */
+  .chapter, .compare, .plans { padding-top: var(--space-2); scroll-margin-top: 40px; }
+  .ch-head {
+    display: grid; grid-template-columns: 3em auto 1fr; align-items: baseline; gap: 8px 18px;
+    margin-bottom: var(--space-1); padding-top: 20px; border-top: 1px solid var(--line-strong);
+  }
+  .ch-no { font-size: 12px; color: var(--fg-faint); }
+  .ch-head h2 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 300; letter-spacing: .24em; }
+  .ch-en { font-size: 10px; text-transform: uppercase; color: var(--fg-faint); }
+  .ch-lead { grid-column: 2 / -1; color: var(--fg-soft); font-size: 14px; }
+
+  .row { margin-bottom: clamp(48px, 7vw, 120px); display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px clamp(16px, 2vw, 32px); }
+  .row figcaption { font-size: 12px; letter-spacing: .12em; line-height: 1.9; color: var(--fg-faint); max-width: 22em; }
+  .row-pics { display: contents; }
+  .row-full .row-pics > :global(*) { grid-column: 1 / -1; }
+  .row-full figcaption { grid-column: 1 / 7; }
+  .row-wide-l .row-pics > :global(*) { grid-column: 1 / 10; }
+  .row-wide-l figcaption { grid-column: 10 / -1; align-self: end; }
+  .row-wide-r .row-pics > :global(*) { grid-column: 4 / -1; grid-row: 1; }
+  .row-wide-r figcaption { grid-column: 1 / 4; grid-row: 1; align-self: end; text-align: right; justify-self: end; }
+  .row-pair .row-pics > :global(*:first-child) { grid-column: 1 / 8; }
+  .row-pair .row-pics > :global(*:last-child) { grid-column: 8 / -1; align-self: end; }
+  .row-pair figcaption { grid-column: 1 / 8; }
+  .row-trio .row-pics > :global(*:nth-child(1)) { grid-column: 1 / 5; }
+  .row-trio .row-pics > :global(*:nth-child(2)) { grid-column: 5 / 9; margin-top: clamp(24px, 5vw, 80px); }
+  .row-trio .row-pics > :global(*:nth-child(3)) { grid-column: 9 / -1; }
+  .row-trio figcaption { grid-column: 1 / 7; }
+
+  /* 对比 */
+  .cmp-list { display: grid; gap: var(--space-1); max-width: 1200px; margin-inline: auto; }
+
+  /* 图纸 */
+  .tab-list { display: flex; gap: 6px; margin-bottom: 20px; }
+  .tab-list[hidden] { display: none; }
+  .tabs:not(.is-tabbed) .tab-panel + .tab-panel { margin-top: 24px; }
+  .panel-label { font-size: 12px; letter-spacing: .3em; color: var(--fg-faint); margin-bottom: 12px; }
+  .is-tabbed .panel-label { display: none; }
+  .tab-list button {
+    padding: 8px 18px; font-size: 13px; letter-spacing: .2em; color: var(--fg-soft);
+    border: 1px solid var(--line); transition: all .4s var(--ease);
+  }
+  .tab-list button[aria-selected="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+  .drawing { background: var(--drawing-bg); padding: clamp(16px, 4vw, 64px); }
+  .drawing :global(.pic) { background: transparent !important; max-width: 1100px; margin-inline: auto; }
+  .drawing :global(img) { mix-blend-mode: multiply; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .drawing :global(img) { filter: invert(.9) sepia(.15); mix-blend-mode: screen; }
+  }
+
+  .disclaimer { margin-top: var(--space-1); font-size: 11px; letter-spacing: .14em; color: var(--fg-faint); }
+
+  /* 下一个 */
+  .next {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 24px var(--space-1);
+    margin-top: var(--space-2); padding-top: var(--space-1); border-top: 1px solid var(--line);
+  }
+  .next .eyebrow { grid-column: 1; }
+  .next-name { grid-column: 1; align-self: end; display: grid; gap: 12px; }
+  .next-name .zh { font-size: clamp(44px, 6vw, 96px); font-weight: 300; letter-spacing: .24em; line-height: 1; }
+  .next-name .en { font-size: 12px; text-transform: uppercase; color: var(--fg-soft); }
+  .next-pic { grid-column: 2; grid-row: 1 / 3; overflow: hidden; }
+  .next-pic :global(img) { transition: opacity 900ms var(--ease), transform 2400ms var(--ease); }
+  .next:hover .next-pic :global(img) { transform: scale(1.03); }
+
+  @media (max-width: 900px) {
+    .cover { grid-template-columns: 1fr; }
+    .cover-title { flex-direction: row; align-items: flex-end; }
+    .cover-title .zh { font-size: 52px; }
+    .kana { display: none; }
+    .dossier { grid-template-columns: 1fr; }
+    .notes { grid-template-columns: repeat(2, 1fr); }
+    .row { grid-template-columns: 1fr; }
+    .row .row-pics > :global(*), .row figcaption { grid-column: 1 / -1 !important; grid-row: auto !important; margin-top: 0 !important; text-align: left !important; justify-self: start !important; }
+    .ch-head { grid-template-columns: 2.4em 1fr; }
+    .ch-en { grid-column: 2; }
+    .next { grid-template-columns: 1fr; }
+    .next-pic { grid-column: 1; grid-row: auto; }
+  }
+</style>

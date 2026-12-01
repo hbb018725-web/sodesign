@@ -1,0 +1,99 @@
+---
+// 拖动对比：同一机位、两种方案。键盘可用（←/→），也可直接点击任意位置。
+import type { Img } from '../lib/images';
+import { srcsetOf } from '../lib/images';
+interface Props { a: Img; b: Img; labelA: string; labelB: string; caption?: string }
+const { a, b, labelA, labelB, caption } = Astro.props;
+---
+<figure class="cmp" data-compare style={`--pos:50%;aspect-ratio:${a.width} / ${a.height};background-color:${a.color}`}>
+  <img class="cmp-b" src={b.src} srcset={srcsetOf(b)} sizes="(min-width: 1200px) 1200px, 100vw" width={b.width} height={b.height} alt={`${caption ?? ''}（${labelB}）`} loading="lazy" decoding="async" />
+  <div class="cmp-a">
+    <img src={a.src} srcset={srcsetOf(a)} sizes="(min-width: 1200px) 1200px, 100vw" width={a.width} height={a.height} alt={`${caption ?? ''}（${labelA}）`} loading="lazy" decoding="async" />
+  </div>
+  <span class="tag tag-a">{labelA}</span>
+  <span class="tag tag-b">{labelB}</span>
+  <div class="handle" role="slider" tabindex="0" aria-label={`拖动比较${labelA}与${labelB}`} aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext={`${labelA} 50%`}>
+    <span class="knob" aria-hidden="true"><i></i><i></i></span>
+  </div>
+</figure>
+{caption && <p class="cmp-cap">{caption}</p>}
+
+<style>
+  .cmp { position: relative; overflow: hidden; user-select: none; touch-action: pan-y; cursor: ew-resize; }
+  .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cmp-a { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .handle {
+    position: absolute; top: 0; bottom: 0; left: var(--pos); width: 1px; margin-left: -.5px;
+    background: rgba(244, 241, 234, .9);
+  }
+  .knob {
+    position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px;
+    border-radius: 50%; border: 1px solid rgba(244, 241, 234, .95);
+    background: rgba(30, 29, 27, .18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: transform .5s var(--ease);
+  }
+  .knob i { width: 6px; height: 6px; border-left: 1px solid #F4F1EA; border-bottom: 1px solid #F4F1EA; transform: rotate(45deg); }
+  .knob i + i { transform: rotate(-135deg); }
+  .cmp:hover .knob, .handle:focus-visible .knob { transform: scale(1.08); }
+  .handle:focus-visible { outline: none; }
+  .tag {
+    position: absolute; bottom: 16px; padding: 4px 12px; font-size: 12px; letter-spacing: .24em;
+    color: #F4F1EA; background: rgba(30, 29, 27, .38); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    pointer-events: none;
+  }
+  .tag-a { left: 16px; } .tag-b { right: 16px; }
+  .cmp-cap { margin-top: 14px; font-size: 12px; letter-spacing: .16em; color: var(--fg-faint); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach((el) => {
+    const handle = el.querySelector<HTMLElement>('.handle')!;
+    const labelA = el.querySelector('.tag-a')?.textContent ?? '';
+    let pos = 50;
+    const set = (p: number) => {
+      pos = Math.max(0, Math.min(100, p));
+      el.style.setProperty('--pos', `${pos}%`);
+      handle.setAttribute('aria-valuenow', String(Math.round(pos)));
+      handle.setAttribute('aria-valuetext', `${labelA} ${Math.round(pos)}%`);
+    };
+    const fromEvent = (x: number) => {
+      const r = el.getBoundingClientRect();
+      set(((x - r.left) / r.width) * 100);
+    };
+    let dragging = false;
+    el.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      el.setPointerCapture(e.pointerId);
+      fromEvent(e.clientX);
+    });
+    el.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e.clientX); });
+    const stop = () => { dragging = false; };
+    el.addEventListener('pointerup', stop);
+    el.addEventListener('pointercancel', stop);
+    handle.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 10 : 2;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); set(pos - step); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); set(pos + step); }
+      if (e.key === 'Home') { e.preventDefault(); set(0); }
+      if (e.key === 'End') { e.preventDefault(); set(100); }
+    });
+    // 进入视口时轻轻摆动一次，提示可以拖
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => {
+        if (es[0].isIntersecting) {
+          io.disconnect();
+          const t0 = performance.now();
+          const tick = (t: number) => {
+            if (dragging) return;
+            const k = Math.min(1, (t - t0) / 1800);
+            set(50 + Math.sin(k * Math.PI * 2) * 12 * (1 - k));
+            if (k < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      }, { threshold: 0.6 });
+      io.observe(el);
+    }
+  });
+</script>

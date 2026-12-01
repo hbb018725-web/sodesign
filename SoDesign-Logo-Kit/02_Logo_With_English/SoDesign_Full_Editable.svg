@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" width="3600" height="1200" fill="none">
+  <title>SoDesign Full Horizontal Logo</title>
+  <!-- Left: Spatial Monogram Mark (84x84 frame at x:48..132, y:38..122) -->
+  <g id="SoDesign-Mark" transform="translate(30, 20)">
+    <g id="logo-frame">
+      <path d="M 18 18 H 102 V 82 M 102 102 H 18 V 18" stroke="#1E1D1B" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+    </g>
+    <g id="logo-S">
+      <path d="M 54 42 C 54 34 38 34 38 44 C 38 55 55 57 55 70 C 55 82 37 82 37 73" stroke="#1E1D1B" stroke-width="2.25" stroke-linecap="round"/>
+    </g>
+    <g id="logo-o">
+      <circle cx="77" cy="64" r="14.5" stroke="#1E1D1B" stroke-width="2.05"/>
+    </g>
+    <g id="logo-dot">
+      <circle cx="91" cy="31" r="3.2" fill="#6E5B4B"/>
+    </g>
+  </g>
+
+  <!-- Right: Bespoke Pure-Vector Monoline Wordmark "SoDesign" (100% matching the mark's S & o) -->
+  <g id="SoDesign-Wordmark" transform="translate(170, 18.5)" stroke="#1E1D1B" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- S: Identical organic-geometric curve DNA to mark's S -->
+    <g id="letter-S">
+      <path d="M 20 43 C 20 34.5 2 34.5 2 44.5 C 2 55 21 56.5 21 69 C 21 80.5 1 80.5 1 71.5"/>
+    </g>
+    <!-- o: Identical pure geometric circle (r=14.5) to mark's o -->
+    <g id="letter-o">
+      <circle cx="44" cy="64" r="14.5"/>
+    </g>
+    <!-- D: Single closed architectural path (zero overlapping strokes) -->
+    <g id="letter-D">
+      <path d="M 71.5 36.2 H 82 A 21.15 21.15 0 0 1 82 78.5 H 71.5 Z"/>
+    </g>
+    <!-- e: Matching pure geometric circle (r=14.5) with crisp horizontal bar -->
+    <g id="letter-e">
+      <path d="M 114.5 64 H 143.5 A 14.5 14.5 0 1 0 139.8 73.7"/>
+    </g>
+    <!-- s: Proportional lowercase sibling of S -->
+    <g id="letter-s">
+      <path d="M 168.5 54.5 C 168.5 48.2 154 48.2 154 55.5 C 154 62.5 169.5 63.5 169.5 72 C 169.5 79.8 153.5 79.8 153.5 73.2"/>
+    </g>
+    <!-- i: Minimal architectural stem + circular dot -->
+    <g id="letter-i">
+      <path d="M 182 50 V 78.5"/>
+      <circle cx="182" cy="39" r="1.65" fill="#1E1D1B" stroke="none"/>
+    </g>
+    <!-- g: Matching pure geometric circle (r=14.5) + graceful descender -->
+    <g id="letter-g">
+      <circle cx="209.5" cy="64" r="14.5"/>
+      <path d="M 224 49.5 V 80.5 C 224 92 214 96 207 96 C 201 96 197 93.4 195.3 90.2"/>
+    </g>
+    <!-- n: Minimal vertical stem + circular arch hitting exact x-height (49.5) -->
+    <g id="letter-n">
+      <path d="M 237 49.5 V 78.5 M 237 62 A 12.5 12.5 0 0 1 262 62 V 78.5"/>
+    </g>
+  </g>
+</svg>

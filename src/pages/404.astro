@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+---
+<Base title="找不到页面">
+  <section class="wrap nf">
+    <div class="mark"><Logo variant="mark" /></div>
+    <h1 class="serif">这扇门后面，什么也没有。</h1>
+    <p class="latin">404 · Page not found</p>
+    <a class="link" href="/">回到首页 <span class="arrow" aria-hidden="true">→</span></a>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 60vh; display: grid; place-content: center; justify-items: center; gap: 24px; text-align: center; }
+  .mark { width: 96px; color: var(--fg); }
+  h1 { font-size: clamp(20px, 2.4vw, 30px); font-weight: 300; letter-spacing: .2em; }
+  .latin { font-size: 11px; color: var(--fg-faint); text-transform: uppercase; }
+</style>

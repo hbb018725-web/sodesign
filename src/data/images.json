@@ -1,0 +1,1446 @@
+{
+ "tongyan": {
+  "images": [
+   {
+    "id": "f1-living-1",
+    "room": "客厅",
+    "floor": "一层",
+    "alt": "客厅",
+    "width": 4400,
+    "height": 1870,
+    "color": "#94816C",
+    "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBACdASoYAAoAPnkwlEakoqIhMAgAkA8JYgCdMoAlpBfj/FLIGagbAezAAPlRPl819hcWIBicqpSxGpy/99uxdnIQ5XszC+ZaTWa79cVxBhWjI7cBTf6+l4AZzggQhisZ+twXKP1r0CPn5kStFVxgM4KSXu/ha3uA/VL4fOvhfWzgvsrfUCa7OcdBpXXOBFT1kjZ3hw3pvVoRrtp+brX62HeAcy4nKevGOo23fNQAAA==",
+    "src": "/img/tongyan/f1-living-1-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f1-living-1-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f1-living-1-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f1-living-1-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f1-living-1-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f1-living-2",
+    "room": "客厅",
+    "floor": "一层",
+    "alt": "客厅",
+    "width": 4400,
+    "height": 1870,
+    "color": "#95836E",
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwAwCdASoYAAoAPnkwlEYkoqIhMAgAkA8JQBOmUI7gBNcJXU+wFzbAAP3iPGgoRcXRXMCs5Cupgq6Wj/yf1CthIXVkCAGnv93eegL9rLW7aVO+t0KXSWTJ/x1AgwvWEWL7hkR1p1b2AMXys3V1PJ2xCYCud/RG96crcpALvDEuCKDijoUzIAsrBgw3EWr0JUgAAA==",
+    "src": "/img/tongyan/f1-living-2-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f1-living-2-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f1-living-2-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f1-living-2-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f1-living-2-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f1-living-3",
+    "room": "客厅",
+    "floor": "一层",
+    "alt": "客厅",
+    "width": 4400,
+    "height": 1870,
+    "color": "#978878",
+    "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBACdASoYAAoAPnkylEakoyIhMAgAkA8JQBOmUI8DOhWXlmlTQkNJACuXZgAA+Xyj+tn2W05wir/AILytZBn8XnJSavMqdpII7UJ+4TthjJG2xw/NRuzVhOEV13gdPt/amoquPMkz9NaUpQXA7gYLbmtPg4PVT00TMHzPozlC6JVPv+Z4Ut/qXPjqBCD37ImvhtO7W2UWAqOYIHu8voifekM1jwVECfoDZwAA",
+    "src": "/img/tongyan/f1-living-3-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f1-living-3-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f1-living-3-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f1-living-3-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f1-living-3-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f1-dining",
+    "room": "餐厅",
+    "floor": "一层",
+    "alt": "餐厅",
+    "width": 4400,
+    "height": 1870,
+    "color": "#998B7B",
+    "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBACdASoYAAoAPnkwlEakoqIhMAgAkA8JQBOmUABiC1arO0Nh7b7hKjgAAP7x5AfRX09hsjIILAD5hef0kSUgOiCKTSzyiZDZwnzP8+5TbVT2/zI8tCn+HL+S9bIfOTm5H5cH3bMjZd9e5bCQFcUwXvsH6jU1yjar36pzUIKcPv7K9W5/asfcYjGnzPo4dvvpbVoyDOHPC6g9VFW/nrwvbA387tGG4KgtBCgbbAAAAA==",
+    "src": "/img/tongyan/f1-dining-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f1-dining-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f1-dining-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f1-dining-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f1-dining-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f1-kitchen",
+    "room": "厨房",
+    "floor": "一层",
+    "alt": "厨房",
+    "width": 4400,
+    "height": 1870,
+    "color": "#969087",
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwAwCdASoYAAoAPnkwlEakoyIhMAgAkA8JZQCdAA9L3pTvy031Y14AAPy06PUuVazTiDv48RUL4MOe1+t1bdzR/99EVnZP17fBr1IRwZL+H5PRXxYR3tS1X/NkheDpmqM17Qb6k3tNi1eHg78RB3XKUFxfUTXMctI4tJUhi7egt0UJp0LMAJHq0otMYtWAAAA=",
+    "src": "/img/tongyan/f1-kitchen-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f1-kitchen-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f1-kitchen-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f1-kitchen-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f1-kitchen-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f1-study-1",
+    "room": "书房",
+    "floor": "一层",
+    "alt": "书房",
+    "width": 4400,
+    "height": 1870,
+    "color": "#988A7B",
+    "lqip": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACwBACdASoYAAoAPnkwlEYkoqIhMAgAkA8JYwCdEf/i2E2Af5LN+xKas07OS7TIAN0HzZRM8CCjI1vCIJ/VF2IAc1NofKlsUa9LkHjgeXOWBQ2BY5GpIF4bjKWjNvzscKv/GU5kz7noT+PMZjInNdouOP1uZMDAg74smoXqsHJB0f8YrKyhUAe2c3rc7oE1g6+Ff8M8jG0+mYWnVHyLsySMvWdX5f/I7x9Q1sbVBNu2M+LDKFZkpAysiPK6hIlmoJNPZcZoAAA=",
+    "src": "/img/tongyan/f1-study-1-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f1-study-1-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f1-study-1-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f1-study-1-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f1-study-1-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f1-study-2",
+    "room": "书房",
+    "floor": "一层",
+    "alt": "书房",
+    "width": 4400,
+    "height": 1870,
+    "color": "#998572",
+    "lqip": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADQBACdASoYAAoAPnkwlEYkoyIhMAgAkA8JQBOmUI4AOiYZZ3O+oMevCMur6waFAAD+6Kt+jXiFzp9WA3dICJHiem3reFJ1dogkWdNH1OQ5DAl9xokvDB3TN7uYUMH3nbc0Bn0XjI+coHsFUANmTKJtEvPQ/eTzD70I/+SpKncdSC2JJHbDttLATY/k8qHMvgAMz+azjqAbEYj4eCtIz5/MnkHJrlZ/b9hO/0QUwcSXUjRzmS8opKN1zAAAAA==",
+    "src": "/img/tongyan/f1-study-2-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f1-study-2-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f1-study-2-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f1-study-2-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f1-study-2-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f1-stair-1",
+    "room": "楼梯间",
+    "floor": "一层",
+    "alt": "楼梯间",
+    "width": 4400,
+    "height": 1870,
+    "color": "#8E8275",
+    "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACwBACdASoYAAoAPnkylEYkoyIhMAgAkA8JYwCdMoMYA0fVt2NpLRv04Q+QdAwAAP7DpdAAPFWLYWrff+/G2kb7kJn+XVO1+bBX/5F6XT3duJSnKxg9RxGFcoIooK3XMN9wHbyE4v/iTz9ndBRn1WvSejenRZBWJ//B0n3af/NcyEwo6aB4epDy96iyGbiT2Zp3kOqogsnbxh4QYFmWWpuxjyeAAA==",
+    "src": "/img/tongyan/f1-stair-1-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f1-stair-1-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f1-stair-1-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f1-stair-1-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f1-stair-1-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f1-stair-2",
+    "room": "楼梯间",
+    "floor": "一层",
+    "alt": "楼梯间",
+    "width": 4400,
+    "height": 1870,
+    "color": "#A19180",
+    "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABwBACdASoYAAoAPnkwlEYkoyIhMAgAkA8JQBOmUGSx6QSmfuyO8xtmX/pIAAD990zUP4QJm/9OeUHQeYFxqx6gWbW61JUooFheDwX1ACD3QLDoKlwBLRHV+74oXA250aRJlvfd3OKM5XTzOc/1Fb6Fu2s1bbVl6Vc+/6FzhJmUAX0rZaEGtnJ7ONL60VD/1C64b3tj7pFrzxNAAAA=",
+    "src": "/img/tongyan/f1-stair-2-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f1-stair-2-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f1-stair-2-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f1-stair-2-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f1-stair-2-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f2-elder-1",
+    "room": "长辈房",
+    "floor": "二层",
+    "alt": "长辈房",
+    "width": 4400,
+    "height": 1870,
+    "color": "#928172",
+    "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoYAAoAPnkwlEYkoyIhMAgAkA8JYwCdMoR4GCV4o9lPGsCJGBwAAP6zLnIXYqt23OpFYFmXEoQbe5O8lEGuZkdoxryZCYiVyliCfsdv9J0FAowQ8JCup2IBCttn+c//aeYbiIXoP+as/zotzUKMPCrVeuwS9AAdpSY+voU1368b6bR5Z4nJNnEH0lZe4o0/qDPu224e3mFCAAAA",
+    "src": "/img/tongyan/f2-elder-1-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f2-elder-1-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f2-elder-1-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f2-elder-1-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f2-elder-1-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f2-elder-2",
+    "room": "长辈房",
+    "floor": "二层",
+    "alt": "长辈房",
+    "width": 4400,
+    "height": 1870,
+    "color": "#918477",
+    "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoYAAoAPnkwlEYkoyIhMAgAkA8JZQCdABn4xFM4gWbWwu7AAP7vk5HnBW984QN5GCdRA0s1q0KkFJE/kUzhipYKoJye/B6WtwrAgOlO4zedR/lFZ4k4bGAl8Q/yyzi7yzK2kDBC8VRyk1sNZZC9TQr4LjNMXjeR0FEjTxN8E4WOAAAA",
+    "src": "/img/tongyan/f2-elder-2-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f2-elder-2-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f2-elder-2-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f2-elder-2-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f2-elder-2-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f2-bath",
+    "room": "套卫",
+    "floor": "二层",
+    "alt": "套卫",
+    "width": 4400,
+    "height": 1870,
+    "color": "#988B7F",
+    "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBACdASoYAAoAPnkwlEYkoyIhMAgAkA8JYwCdMoR3ABv6WZztLv97fqUAAPc+g3wyDyGItgrWrGYD9rO23M8PPEqBSZqEQ8PWV/ju045hmekOJgnwwKGws59mrfVdK+/+SlZovO/vjv/r3Pv3/aGwUz/vVUCxf4FJJapJH3WJBguZiGjv/C+6O/ClBtLXe4HMBW93YOKpO4mBrgAAAA==",
+    "src": "/img/tongyan/f2-bath-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f2-bath-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f2-bath-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f2-bath-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f2-bath-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f2-bar",
+    "room": "水吧",
+    "floor": "二层",
+    "alt": "水吧",
+    "width": 4400,
+    "height": 1870,
+    "color": "#847261",
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACwBACdASoYAAoAPnkwlEakoyIhMAgAkA8JYwCdMoR3JoAD0vfM4s9QYleZE9AwAP7ePqnH65zabB/MzSCFW8NMyEES1Jvo+0u92Ijkxf06B7yq9PdN0lkMpJiS3LgQyac6D+7GDZpAnkd08j6fpR+1eX/IcT39y1seMNsvMKpDPMCeHjNDvccyH1YhlxKM/Z7T8rV0syQAAA==",
+    "src": "/img/tongyan/f2-bar-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f2-bar-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f2-bar-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f2-bar-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f2-bar-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f2-kid-a-1",
+    "room": "小孩房",
+    "floor": "二层",
+    "alt": "小孩房",
+    "width": 4400,
+    "height": 1870,
+    "color": "#958E86",
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoYAAoAPnkwlEakoyIhMAgAkA8JYwCdMoACLKRGyGWT5d5aF+gA/vmuokcdQrGvUTZ2WXjV5BlQO8gp97HmOYgfA31f2g1XdVtkVXYLHn4V0icJymv093cqjUsa9hwWJTKLmhEljv0emTnZjwWf/GXd4UNKzFGA3OnrzsyF3CCA30vOWGLcTC626g8y9XHJOsAAAA==",
+    "src": "/img/tongyan/f2-kid-a-1-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f2-kid-a-1-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f2-kid-a-1-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f2-kid-a-1-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f2-kid-a-1-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f2-kid-a-2",
+    "room": "小孩房",
+    "floor": "二层",
+    "alt": "小孩房",
+    "width": 4400,
+    "height": 1870,
+    "color": "#9D958B",
+    "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBACdASoYAAoAPnkwlEYkoyIhMAgAkA8JYwCdMoADQyqBFgMAqhzzut8GgAD+9Nx0UVx6U91KahVwavCG/2Y36GOlmthjImc/ixfpMRjcDSwXULlx9njpOfsfD4nZF0l/e1nMzIHmenEgvH/PcszZ7xArHvNYQfpRvSTSVzGPc488k605Zv3dGhHrn4tG3NpZR4+yl3u4Dd/E67IoccI1QiAAAA==",
+    "src": "/img/tongyan/f2-kid-a-2-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f2-kid-a-2-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f2-kid-a-2-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f2-kid-a-2-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f2-kid-a-2-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f2-kid-b",
+    "room": "小孩房",
+    "floor": "二层",
+    "alt": "小孩房",
+    "width": 4400,
+    "height": 1870,
+    "color": "#A09181",
+    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBACdASoYAAoAPnkylEakoyIhMAgAkA8JYwCdABo7r2UjzdasW0WpD8nwAAD+91gH1gLN1HDeO1hZOwD1ou8bdwCKjN4n9Ky1tmKgNhvV319vx2cXM7Y7hhYbCQOMikNjO241BP6UxYT1lP16maD5KjEI19ydCrQY9Tg1cR4H7Six+0+tetegwPwAAA==",
+    "src": "/img/tongyan/f2-kid-b-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f2-kid-b-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f2-kid-b-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f2-kid-b-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f2-kid-b-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f3-master-1",
+    "room": "主卧",
+    "floor": "三层",
+    "alt": "主卧",
+    "width": 4400,
+    "height": 1870,
+    "color": "#8F7864",
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADwAwCdASoYAAoAPnkwlEakoyIhMAgAkA8JQBOgAsAUdStDvwI1nYMAAP6NAJn3Qnwf7+kH3/1ZFf5kSfCdc2YaBKQOdacu/PoTzRHLBofpHxFynKoY/CS60a9K//TYfAF1tymF91h4OviO90VjvQLuCkryHQXthpd1N1nj3lBg6Lw8A3K7pkvlNlNX5tn0wI8QYiAveNwAAA==",
+    "src": "/img/tongyan/f3-master-1-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f3-master-1-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f3-master-1-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f3-master-1-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f3-master-1-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f3-master-2",
+    "room": "主卧",
+    "floor": "三层",
+    "alt": "主卧",
+    "width": 4400,
+    "height": 1870,
+    "color": "#9F9081",
+    "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABQBACdASoYAAoAPnkylkYkoyIhMAgAkA8JYwCdMoMljEJHapwAwIoVlcsAAP7zkoDeBp9iQosQvVgbipJQeZDe5NeC3Qo8rcUZx10+JlUEQYI5GW5kOTbDS69vDrDfZj4zxCtv5Nv14JX9unYbEpIlbjKGp4C7+2BNlK3lKBuhsD9oyU5xizsJVDFv9mc61IQX02bRX58HR9X2RLIqGulk0QAAAA==",
+    "src": "/img/tongyan/f3-master-2-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f3-master-2-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f3-master-2-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f3-master-2-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f3-master-2-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f3-master-3",
+    "room": "主卧",
+    "floor": "三层",
+    "alt": "主卧",
+    "width": 4400,
+    "height": 1870,
+    "color": "#998471",
+    "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABwBACdASoYAAoAPnkwlEakoyIhMAgAkA8JQBOmUI7gBLPcpHWYsOY8eOwYAAD+2H7Ce7f4awZxV+wVgx6g/lj6d5jZE4T0FSMztdHBmqMhEKPUifnYFxUzwjRGt+NeA+KcddF30g5bcnSRxR4OX059erEkpN19tOtVBt9XX7m7MPfqUdBhTjMkmWGm7bV5c4IaB8ETKHG1ZUUfxcAAAA==",
+    "src": "/img/tongyan/f3-master-3-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f3-master-3-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f3-master-3-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f3-master-3-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f3-master-3-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f3-dressing",
+    "room": "衣帽间",
+    "floor": "三层",
+    "alt": "衣帽间",
+    "width": 4400,
+    "height": 1870,
+    "color": "#615041",
+    "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADQBACdASoYAAoAPnkwlEYkoyIhMAgAkA8JQBOmUI7hIAATy571u4UiOZW0QfUaAAD+26BQK0LW6YDn+9U91p6Fbuf0sjCzHiFdYPar1X3cruD9WIHua25NO9mbC/32Q6tKnp4P1DLZunQcFm6+Oz+7NwvU20qQoJu9Vecq+BODeWFTgqGQui0sfcpQofowPNK7w+2qga5HLLGvcAA=",
+    "src": "/img/tongyan/f3-dressing-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f3-dressing-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f3-dressing-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f3-dressing-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f3-dressing-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f3-bath",
+    "room": "主卫",
+    "floor": "三层",
+    "alt": "主卫",
+    "width": 4400,
+    "height": 1870,
+    "color": "#948A7F",
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADQAwCdASoYAAoAPnkylEakoyIhMAgAkA8JZQCdABuh5XGmvetqqRYA/uinVAcI2X9Oa0Kz5XIAd6KRWZN4ww/1j82srViRYryNXDXZvQ8mxODEh4yF/RXkO8hHJONwQPatIwyB2PSt9oyunwPSd/68KakwlF+mCqs9+EjwgT8kmmy6JCHKEtWGGNJ5pegAgAA=",
+    "src": "/img/tongyan/f3-bath-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f3-bath-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f3-bath-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f3-bath-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f3-bath-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f3-tea",
+    "room": "书房",
+    "floor": "三层",
+    "alt": "书房",
+    "width": 4400,
+    "height": 1870,
+    "color": "#867768",
+    "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBACdASoYAAoAPnkwlEYkoqIhMAgAkA8JYwCdAYuu7bR6ac8AvbuD+AFsuTAA/XgwWdctvQY/yVLDWlxXRthryGWv2YTXhMdusVKfR5bi1p2+QTHp6iW5b63LJOhr4pUv2+kxnwC3qTj9/8GIwuQorlzHBzAxWZ/EeIAdM8v0DwMWpLLj0RLzWEUVNsC753RpDiWqTZHIjz0sAAA=",
+    "src": "/img/tongyan/f3-tea-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f3-tea-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f3-tea-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f3-tea-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f3-tea-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f3-study",
+    "room": "书房",
+    "floor": "三层",
+    "alt": "书房",
+    "width": 4400,
+    "height": 1870,
+    "color": "#9B8D80",
+    "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACQBACdASoYAAoAPnkwlEakoyIhMAgAkA8JZQCdMoAlsxWqiAWH8bzB3WNQ94AA/u0szQrbF7tO8m/+dzrGpFbEcvUi7LBnKwYyGEUGx8hJfXy8oF2Y44KJkevKv9J8525OfYFAP1liOogf+SxbTKGMjNkI9mj2RX9ZAgWubcdWkuLbqGAt5cEPr7RP+IngQi2r9/iYAAA=",
+    "src": "/img/tongyan/f3-study-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f3-study-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f3-study-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f3-study-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f3-study-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "f3-kid",
+    "room": "儿童房",
+    "floor": "三层",
+    "alt": "儿童房",
+    "width": 4400,
+    "height": 1870,
+    "color": "#A7978A",
+    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASoYAAoAPnkylEakoyIhMAgAkA8JZQCdABRvbF9hNt0yXUIAAP7449rdkQTHUVSYwargKBWXHcPwhSDZv6rRIaunGSzkKAZBAAA35PAwvNNzYo1PUaCUUelqkB8suiTkf19/hGlc3Zq9R09woJPRZs9y8HyhQzyf3krW6kY1CUfe3HKxE7AAAA==",
+    "src": "/img/tongyan/f3-kid-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/f3-kid-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/f3-kid-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/f3-kid-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/f3-kid-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "cmp-herring-1",
+    "room": "主卧",
+    "floor": "三层",
+    "alt": "主卧",
+    "width": 4400,
+    "height": 1870,
+    "color": "#9B8672",
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYAAoAPnkwlEYkoyIhMAgAkA8JQBOmUI4ABNNZrPrN644shORAAADGfIQoM1vJHgQKUv/WZ2d/lClD+sFN5FWgO+Z9YpXobAx2fQET+Go5/60nCJ1+W49QJFUALUbVzw/t+CZbZKWPnkKYZUuAZpvqxoSoIIHKOXNvVNWBRfs4naWoV1i36smi8ScAAA==",
+    "src": "/img/tongyan/cmp-herring-1-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/cmp-herring-1-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/cmp-herring-1-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/cmp-herring-1-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/cmp-herring-1-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "cmp-brick-1",
+    "room": "主卧",
+    "floor": "三层",
+    "alt": "主卧",
+    "width": 4400,
+    "height": 1870,
+    "color": "#9D8976",
+    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACQBACdASoYAAoAPnkwlEakoyIhMAgAkA8JQBOmUI4G6AAFqu0gCsTljKRCE0AAxfPLG9qhB6a1fP/94hny0Ow4nis4xDqJxn1TpEW9wifrH3uwifw+mbrP1MwH1+WznaqPxzPLnwfoJ+s87Heh97tjOvRu11Pvj78/S6+la/OZHasql8d0LX3mygAAAA==",
+    "src": "/img/tongyan/cmp-brick-1-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/cmp-brick-1-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/cmp-brick-1-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/cmp-brick-1-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/cmp-brick-1-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "cmp-brick-2",
+    "room": "主卧",
+    "floor": "三层",
+    "alt": "主卧",
+    "width": 4400,
+    "height": 1870,
+    "color": "#9F9183",
+    "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBACdASoYAAoAPnk0lkakoyIhMAgAkA8JYwCdMoR4GCVVyHDiLCL/8V6AAP70711Iy8DWbugKXl2BIkXXvkhx/7EU3q4IV0H2lYASAyevv8eXQXzcUY8WJylVtdTsNf8m372pF/95Q0sV+VupSxc7CdNhz/vXZhs9b3qW3/7NaYBePvyfn/0Dxei4DkdpKnVplPPUvB28AZU40Y8AAA==",
+    "src": "/img/tongyan/cmp-brick-2-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/cmp-brick-2-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/cmp-brick-2-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/cmp-brick-2-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/cmp-brick-2-2560.webp"
+     }
+    ]
+   }
+  ],
+  "drawings": [
+   {
+    "id": "plan-1f",
+    "room": "一层",
+    "alt": "一层",
+    "width": 3925,
+    "height": 1740,
+    "color": "#F1F1F1",
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoYAAsAPlEejUQjoaEYBAA4BQS0gAHyWQcBC0s5ljSXhdAAAP7+xiU1PCyRTnOkVBSDn6WH0//Z3t85UXN6gqOpaBtP6TEXK5BIlX992i8d0ouhWSlMA9RjOH26g54tDwAtaIHPFT5VOGltuzhMuDrjebl9p4W0txjfBpECC0AAAA==",
+    "src": "/img/tongyan/drawings/plan-1f-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/drawings/plan-1f-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/drawings/plan-1f-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/drawings/plan-1f-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/drawings/plan-1f-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "plan-2f",
+    "room": "二层",
+    "alt": "二层",
+    "width": 3140,
+    "height": 1680,
+    "color": "#F2F2F2",
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwAwCdASoYAA0APlEejEQjoaEYBAA4BQS0gALACLvF6HAtEjuK3BgAAP7+tItWng0n79vqGs3/d4U2MhBO0e78cF3pcqXJov2l3OYuK0yaxRk2O0fa3p26uc1XnNG2LF81pTNjFkcGPlbtYriQiYeRaTUJ5i7Fn37t2DUIauS+td6Mg4TH9aBzNPie2wN6GF4AAA==",
+    "src": "/img/tongyan/drawings/plan-2f-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/drawings/plan-2f-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/drawings/plan-2f-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/drawings/plan-2f-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/drawings/plan-2f-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "plan-3f",
+    "room": "三层",
+    "alt": "三层",
+    "width": 3140,
+    "height": 1680,
+    "color": "#F4F4F4",
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoYAA0APlEejEQjoaEYBAA4BQS0gAHxRQgMCHEvOVd28SoAAP7+tF3mj9f3j7mMP/9TECOJNb+7Ccm/D+VMPfH2F32UGhaygsgj5DDBoGHtdt2TuZs8vExRF+aSRm5RQqrWrBy9hfOx+zugsXGHmclNS/mxGC/IW6bBf9KK1AAAAA==",
+    "src": "/img/tongyan/drawings/plan-3f-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/drawings/plan-3f-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/drawings/plan-3f-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/drawings/plan-3f-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/drawings/plan-3f-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "plan-roof",
+    "room": "天面",
+    "alt": "天面",
+    "width": 3140,
+    "height": 1680,
+    "color": "#F7F7F7",
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwAwCdASoYAA0APlEejEQjoaEYBAA4BQS0gAHxdV8fBoh1NwAA/vxDOmzju6G0AeXvooXsfiIeDARnXvhHStETI3OdwtKfWy272qXyU7P18jBZt6jVtD5GwQTHyDb/rPDyb2tnKhHyDVprZ7LvHqUI+Pu14jLwTxAAAA==",
+    "src": "/img/tongyan/drawings/plan-roof-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/tongyan/drawings/plan-roof-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/tongyan/drawings/plan-roof-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/tongyan/drawings/plan-roof-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/tongyan/drawings/plan-roof-2560.webp"
+     }
+    ]
+   }
+  ]
+ },
+ "heguang": {
+  "images": [
+   {
+    "id": "living-1",
+    "room": "客厅",
+    "alt": "客厅",
+    "width": 3840,
+    "height": 2160,
+    "color": "#8A7E72",
+    "lqip": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABQBQCdASoYAA4APnkwlEYkoyIhMAgAkA8JQBOmUI7iv/xa9XoMVt/LKURv3ff0wGHLPgAA/vPMvkjPwkozPtoEnPxBfF98+E7RBXPjyEE0D6Cdoyo13eulfdRg6zScfG8gMPkJ/9rwxR1XvnTdJjYtF2O9sU6eXOxSGjjEJlTJWYIwZP/jowJhNSrL4/7sYqZzS8ZTueG7iAfU5Lsmfw1pdWbNauoih1bXdw8eA/PXcSfseG63NGCReEOmp/P7G1epQE6xhOJTKQzXAAA=",
+    "src": "/img/heguang/living-1-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/heguang/living-1-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/heguang/living-1-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/heguang/living-1-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/heguang/living-1-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "living-2",
+    "room": "客厅",
+    "alt": "客厅",
+    "width": 3840,
+    "height": 2160,
+    "color": "#806A5A",
+    "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABwBACdASoYAA4APnkwlEakoyIhMAgAkA8JYwCdMoACbxk129o3xQDlLhBtQAD+9vi3I0v315+7vx87z3/7tlAjFBriEJEx1Mz84R6+m3qH01wF+iHbb3He8VneAX8qZYVc4X4f5ditdUNSAAz6eOq+bXgUTrkrthetLP9mg7xVAB9aRFf8dvkX+lFbp67TM2Krv3UOh0ZJ3Qu+JLQaOkuxeavEpZtZgAA=",
+    "src": "/img/heguang/living-2-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/heguang/living-2-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/heguang/living-2-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/heguang/living-2-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/heguang/living-2-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "dining",
+    "room": "餐厅",
+    "alt": "餐厅",
+    "width": 3840,
+    "height": 2160,
+    "color": "#78604D",
+    "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBACdASoYAA4APnkwlEYkoyIhMAgAkA8JQBOmUI4AAtcYreyNQlX9QAD+90+4n+Du6GSw9nm87ixjGvzBXTesBTbL34/xnaCO/cf+3R09bqHN60LehJ/IlTZWDlN9QBhiGFdYI59Dxde+3fQBs98HrMvkdrYwLprd/0ja3fchPYn565gWlGUv5d4YhPtaZcQb73L3dvsI9DBNb+MAAA==",
+    "src": "/img/heguang/dining-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/heguang/dining-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/heguang/dining-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/heguang/dining-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/heguang/dining-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "entry",
+    "room": "玄关",
+    "alt": "玄关",
+    "width": 3840,
+    "height": 2160,
+    "color": "#907664",
+    "lqip": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAADwBACdASoYAA4APnkwlEakoyIhMAgAkA8JQBOmUI7gZDhg/GUOwNzfpm/P6nG51IAAzf3W8c0U6lrJKXsaAsbx+9SJcBdtjXXsbf4U3XFGiSHovc1FRKp9BX4MJoyE2nRR0QX/muOrQT6tkGjuAN3BJ0vzWVat5y//fHT6d0kH/EQKvdQOxPd6OaJlrQyLHTVaZnz9H/fHU07xoD1ckwiTu3rp40irlyHo6Eecw6460u+dwC9rrdx4oBIADCPBuyZ5n8ksAAA=",
+    "src": "/img/heguang/entry-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/heguang/entry-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/heguang/entry-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/heguang/entry-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/heguang/entry-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "kitchen",
+    "room": "厨房",
+    "alt": "厨房",
+    "width": 3840,
+    "height": 2160,
+    "color": "#81736A",
+    "lqip": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAACwBACdASoYAA4APnkwlEYkoyIhMAgAkA8JZQCdIFzgsROeqkIBVsOaFw7KnRrAAP7ykoyszOo33TBXp0COMW9VLn12zCv84FS39+7zf1AD+PBXuPPpiyscXend5QOb6EHZXpL1CS1TccOFzS19Ftu2XK6D/lJ/8u1SmF+fcpyfAsm6NXd5r4O9mkHPV9J/4Ms9DtAr3czu5a1G+YdfCPzxqKWLBZ54Ke3zDvQ7wbGM0eD3Rkv0H+b/boXxjtoQNy9+7azioPYeV2wQO3BvXR4AAAA=",
+    "src": "/img/heguang/kitchen-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/heguang/kitchen-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/heguang/kitchen-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/heguang/kitchen-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/heguang/kitchen-2560.webp"
+     }
+    ]
+   }
+  ],
+  "drawings": [
+   {
+    "id": "plan",
+    "room": "平面布置",
+    "alt": "平面布置",
+    "width": 2992,
+    "height": 2475,
+    "color": "#F1F1F1",
+    "lqip": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAABwBQCdASoYABQAPlEijkUjoiEUBVQ4BQS0gAHyS1AAtZgSe9bG9Cz8+xijUbhuF3sl1uJAAP7+w9v8QKv49NiSdD7V5Bv7w+/+rJ+WBxQ0mawLLgmhYYyFOnyMxqMbqJnMDaLk0q8+72lMTw8gpfBkI08AP49Js/1QybymXI3nmhFA/4T/Inz6xH+Fvav6ftUrS07djmZNKv7yb1IPTITKR62zzvBqpKUJeiTfvo/9+5o+Zt55qVe2f9FKESwj0pRd4n/jC93aeHZ/wyVCfmqWvh/2JFrc0eG94F2fNo4cKYaUAAA=",
+    "src": "/img/heguang/drawings/plan-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/heguang/drawings/plan-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/heguang/drawings/plan-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/heguang/drawings/plan-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/heguang/drawings/plan-2560.webp"
+     }
+    ]
+   }
+  ]
+ },
+ "linyin": {
+  "images": [
+   {
+    "id": "living-1",
+    "room": "客厅",
+    "alt": "客厅",
+    "width": 3840,
+    "height": 2160,
+    "color": "#866B51",
+    "lqip": "data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAADwBACdASoYAA4APnkwlEYkoyIhMAgAkA8JYgCdMoR3N6SEJoIkZnsdhs2RIWxmSIAA/u+aXRx4iv73AUA9SyAZDGT0JHcLYGJXwlQ1jGgv6dzO/7tjYGz02hviu3Hs7qdZg7spNiXrqNfxgHSY+LGN/DOP/CFHFH6NGdhzFTj6StPLdKbv9j2EZinZT3Bo6FlgOMy/S6f7I4Tjgbd53C7beqxim2r8aNCXYZd5OokWglvqdiQPhDw2+bd6/RexHbJ3/93srbkSC++pB/nGGehCv+IZNf9xOUWQjpT6tFrqQIbnGfkznxiYDZg1ldQA",
+    "src": "/img/linyin/living-1-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/linyin/living-1-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/linyin/living-1-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/linyin/living-1-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/linyin/living-1-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "living-2",
+    "room": "客厅",
+    "alt": "客厅",
+    "width": 3840,
+    "height": 2160,
+    "color": "#9F856B",
+    "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAACwBACdASoYAA4APnkwlEYkoyIhMAgAkA8JQBOmUGMAaQw5cD2QQNj438Ax5EEAAPjldADFaK5GzLIWFecO5BnhjvOuQ0TPcMM/KCRFU/LYPMaILyzoJp3EweU7zvwvkK0ZgBg2xmATyBF+3xwA/FY6nrLLIeJKrEhfbHWp36BzZkMxm6ccfsM7Z09CQsPloXXyOyrg1/X3VD17DfCS6r3jMZNvQoUZIBeEG+mUnGnePfEBAWLQKEkeZNToHmOClk55rgyzdTRAAA==",
+    "src": "/img/linyin/living-2-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/linyin/living-2-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/linyin/living-2-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/linyin/living-2-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/linyin/living-2-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "living-3",
+    "room": "客厅",
+    "alt": "客厅",
+    "width": 3840,
+    "height": 2160,
+    "color": "#977D64",
+    "lqip": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAACQBACdASoYAA4APnkwlEYkoyIhMAgAkA8JYgCdMoR4OsAKMERmDi6P8rzKcmwA/DB3LQkViG4v8w7Jyyoha8Up29hYHw8hyESpqEXKWwbiTblRg3nKEv8A9IGZnNzklgnnWqsi0bM8xaubQCEH1kStPYyh6OikL7o2zLYz9jtHHN9a9Lc8q5ObzKqscIoq+DPPpH/w0v2TyU0OxJny0uMrjeQnyBYYsBaPRa17jw135l8V1pcEVAv9JJ6FGMsjPESkNhtXeDGeAcIDVUoAAA==",
+    "src": "/img/linyin/living-3-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/linyin/living-3-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/linyin/living-3-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/linyin/living-3-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/linyin/living-3-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "living-4",
+    "room": "客厅",
+    "alt": "客厅",
+    "width": 3840,
+    "height": 2160,
+    "color": "#9B8168",
+    "lqip": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAADQBACdASoYAA4APnkwlEYkoyIhMAgAkA8JQBOmUI4A2gKOwYoAbF4oQiYm+gYYgAD+BQR5ZW2M1uTrOtuV85SKNqvs6/MVIURgu0gUtVbAJDvb5ra47Y7hqar3hUHAFrZ08VXYKAX4LyRa5D4zRFaWQ1+DCLKMon2ULjpgBztQGQ1oq5PYe4mhtRKzm/EujCpWmCS8w4w1pjvRL/gdNjDO1PIiciWR0AbQvo791Z+mDNty65n0s42jt/bfT1x9lJ4+K6/qKPapnLs6akCAAA==",
+    "src": "/img/linyin/living-4-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/linyin/living-4-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/linyin/living-4-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/linyin/living-4-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/linyin/living-4-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "dining-1",
+    "room": "餐厨",
+    "alt": "餐厨",
+    "width": 3840,
+    "height": 2160,
+    "color": "#967F69",
+    "lqip": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAACQBACdASoYAA4APnkwlEYkoyIhMAgAkA8JQBOmUAS4IrU3bT9UgUZZ4a59YwAA+fYcqbrFctG5iUAbafC67gyjA0ns95I+UgtxA+L7mHBTuKmW3wBhyqozIfFg7y7wsVKjXe3pcmnAS5cxZ5f7hqzEY4DxG+77tfYM1FOTGCNwxZW9e77b2pFmS45bctlcj1TttEr32/S6wlA+oxdyuMmsXXja46f9fymbRzKtCNA9d+K/52WVqtY4kToJZkeUk9dhAcZwg/m9eIAA",
+    "src": "/img/linyin/dining-1-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/linyin/dining-1-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/linyin/dining-1-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/linyin/dining-1-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/linyin/dining-1-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "dining-2",
+    "room": "餐厨",
+    "alt": "餐厨",
+    "width": 3840,
+    "height": 2160,
+    "color": "#7F6E5E",
+    "lqip": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABwBACdASoYAA4APnkwlEakoyIhMAgAkA8JQBOmUGQ6iEgfvYikRMDz+OUZYAD+ZmGrg4UlYE3Z42ZzbHHj4tKLPvvNSoX8Y4E+QCa7aP6UVGhqOAF1SyVNHJOVMisJSlyZxb3cb6BgRC913BqbKsw6K2Q6uJhsPpu74I8Nyijf1tJKTXX1+5moPPYQOWgc3fKdYH43gVGUiqBUMdCbhyJ0wOftoAWZhxYji1vlr5XmS3hC9AFA5AAA",
+    "src": "/img/linyin/dining-2-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/linyin/dining-2-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/linyin/dining-2-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/linyin/dining-2-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/linyin/dining-2-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "dining-3",
+    "room": "餐厨",
+    "alt": "餐厨",
+    "width": 3840,
+    "height": 2160,
+    "color": "#7E6650",
+    "lqip": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADwBACdASoYAA4APnkwlEakoyIhMAgAkA8JYgCdMoR4GdEBDKKkjkNYtR1skTc7IgAA/lv4pPmicjjNDORx6vrnKOKxoTdYMbw5UpVliT6c/7yfhIPTv12U/a94ro7uApcOqH4qx5nASC0wxsW9/snG43wnu87cKaF8E3Su0SXLid2Rt+Ws3KEbGUuisOlQ3HW9z6nnNCdO4cVt140Y5geJv8VE5PGMfWT4nglcBtgD83jatBIlo5snNHoAAA==",
+    "src": "/img/linyin/dining-3-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/linyin/dining-3-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/linyin/dining-3-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/linyin/dining-3-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/linyin/dining-3-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "dining-4",
+    "room": "餐厨",
+    "alt": "餐厨",
+    "width": 3840,
+    "height": 2160,
+    "color": "#867362",
+    "lqip": "data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAADwBACdASoYAA4APnkwlEYkoyIhMAgAkA8JQBOmUGMGuAEDOIvuO2KcKcBhKRb7UQAA/k2sT68LL4/kXD5USZzl8EPjqUREwSL3Q6cS4OVBo3Iyz/SXiIJn5CWAuNiiOmLit/FFteAkNbtImAx0c8FZf8iizFtqhDo6oSUWAqiwdNiGoTB9xuJ8ndm/k7htz0yQUlE30+WHrmTZ0/9eu8S+3HsT3B0P57z4QhvxWgPuaUkNcSbFPYT+9bWQdapPiRKHVN0rEZ2dOqd+zNgfoJfQxD2Zk8gQomeiWOsGgpSQj5kzktsD7QHUAAA=",
+    "src": "/img/linyin/dining-4-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/linyin/dining-4-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/linyin/dining-4-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/linyin/dining-4-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/linyin/dining-4-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "kitchen-1",
+    "room": "餐厨",
+    "alt": "餐厨",
+    "width": 3840,
+    "height": 2160,
+    "color": "#928373",
+    "lqip": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAACwBACdASoYAA4APnkwlEYkoqIhMAgAkA8JQBOmUGMAaROufATXiJ9RKrhMFQBgAP1uZkeclQPtJpiAvPvogjPG6oQwUua/gmQn0gjwdRxt/CVd/JZKdbbBsMEqM4P9n+dJJecJ5lj+HwLVQrVr8xuXINype7+766yCPFjzwRJIJ5L2/2Z/k0mIKM/PdhXX/Z/l8vGXtDzSIN644J6MyWyjZA4WEecqI3MNO0cDzaoNmTP3nk+/Cd40Lw7YUBjbxVi9VY0VHoriNYPSRq9ZC8sGiECAAA==",
+    "src": "/img/linyin/kitchen-1-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/linyin/kitchen-1-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/linyin/kitchen-1-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/linyin/kitchen-1-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/linyin/kitchen-1-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "kitchen-2",
+    "room": "餐厨",
+    "alt": "餐厨",
+    "width": 3840,
+    "height": 2160,
+    "color": "#8E7863",
+    "lqip": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAABQBACdASoYAA4APnkwlEakoyIhMAgAkA8JQBOmUI7gOhiVHzMs4IUD/8gAAP7n1Vbx5zWX9VtuJyTdy+xFvNSeQ//TVIMILkBN1mfgD6Ee4b4bAuaFSYqEzxi/E8pXd5gBr/8Rm+5g4jz/2+bkijCJkboS7BT554oevcXBI+a4E1DDdJNBn1/ync1RV93Kc9/SOPdiKfseTq/v+vsYoTlJF6HJJfQtTySXfkwTHnW63EmJCJiBGjoXZrUn670BqAAAAA==",
+    "src": "/img/linyin/kitchen-2-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/linyin/kitchen-2-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/linyin/kitchen-2-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/linyin/kitchen-2-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/linyin/kitchen-2-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "passage-1",
+    "room": "过渡空间",
+    "alt": "过渡空间",
+    "width": 3840,
+    "height": 2160,
+    "color": "#766353",
+    "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBACdASoYAA4APnkwlEakoyIhMAgAkA8JQBOmUI4ABSJU6MoTHDdZ4LAA/s9U7nQsnypl62B1fW0nf44S72zUMzndCz4OQdreb5SIZkbCoF6LVljWaaW9Gi+LWVguROqn99uj4OR+f3VNqPZkkZk4ep+jNtyV7N4OAsQI/eb8I3nm2anMnjt9ZY7XTSIykHKnTCQAAAA=",
+    "src": "/img/linyin/passage-1-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/linyin/passage-1-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/linyin/passage-1-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/linyin/passage-1-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/linyin/passage-1-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "passage-2",
+    "room": "过渡空间",
+    "alt": "过渡空间",
+    "width": 3840,
+    "height": 2160,
+    "color": "#7D6F61",
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoYAA4APnkwlEakoyIhMAgAkA8JYwCdMoR4GCIMwUKbpizF3qAA/p48RxK1L7s8oiUYLlb+XUU8/0/km9V3AnxjqgZODkSKEeLj3ZgZhNvK1ntS21N+f2wdHyp1JSjvY8/769Ps7p0x335XNVL+oAAA",
+    "src": "/img/linyin/passage-2-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/linyin/passage-2-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/linyin/passage-2-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/linyin/passage-2-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/linyin/passage-2-2560.webp"
+     }
+    ]
+   },
+   {
+    "id": "passage-3",
+    "room": "过渡空间",
+    "alt": "过渡空间",
+    "width": 3840,
+    "height": 2160,
+    "color": "#87735C",
+    "lqip": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAAAQBQCdASoYAA4APnkwlEYkoyIhMAgAkA8JQBOmUI7k0Ci/yLGGIE7yKKWQSx99KruIAP7CN32qI9LdJmEnL4eI92vOekBW/xTYuSb1KwdmJ7I1gYpKExrZG5X+S5W0xtqN9xrVeUtJPUngMiKTS5wrvPULlp8J69+z9KPsZ9LmqXz6UjtkotQbF6AjvaPsFycpsgUqNgKyxLvqFoQvfxe9JYrEaJY0zfxa2BiGcXhfslZAEsbr6Ez0yPDu7eCCBXZX8JwjxU008ri4lCrKJWWrrseIEEMqOQsgAA==",
+    "src": "/img/linyin/passage-3-1920.webp",
+    "srcset": [
+     {
+      "w": 640,
+      "src": "/img/linyin/passage-3-640.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/img/linyin/passage-3-1280.webp"
+     },
+     {
+      "w": 1920,
+      "src": "/img/linyin/passage-3-1920.webp"
+     },
+     {
+      "w": 2560,
+      "src": "/img/linyin/passage-3-2560.webp"
+     }
+    ]
+   }
+  ],
+  "drawings": []
+ }
+}

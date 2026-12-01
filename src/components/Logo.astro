@@ -1,0 +1,40 @@
+---
+// Logo 直接内联矢量，线条随文字颜色（currentColor），圆点用 --dot。
+// viewBox 已裁到图形边缘，便于对齐网格。
+interface Props { variant?: 'mark' | 'full'; class?: string; title?: string }
+const { variant = 'full', class: cls = '', title = 'SoDesign' } = Astro.props;
+---
+{variant === 'mark' ? (
+  <svg class={`logo logo-mark ${cls}`} viewBox="15 15 90 90" role="img" aria-label={title} fill="none">
+    <path d="M 18 18 H 102 V 82 M 102 102 H 18 V 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" vector-effect="non-scaling-stroke" class="logo-frame" />
+    <path d="M 54 42 C 54 34 38 34 38 44 C 38 55 55 57 55 70 C 55 82 37 82 37 73" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" />
+    <circle cx="77" cy="64" r="14.5" stroke="currentColor" stroke-width="2.05" />
+    <circle cx="91" cy="31" r="3.2" fill="var(--dot)" class="logo-dot" />
+  </svg>
+) : (
+  <svg class={`logo logo-full ${cls}`} viewBox="45 35 392 90" role="img" aria-label={title} fill="none">
+    <g transform="translate(30, 20)">
+      <path d="M 18 18 H 102 V 82 M 102 102 H 18 V 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" class="logo-frame" />
+      <path d="M 54 42 C 54 34 38 34 38 44 C 38 55 55 57 55 70 C 55 82 37 82 37 73" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" />
+      <circle cx="77" cy="64" r="14.5" stroke="currentColor" stroke-width="2.05" />
+      <circle cx="91" cy="31" r="3.2" fill="var(--dot)" class="logo-dot" />
+    </g>
+    <g transform="translate(170, 18.5)" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 20 43 C 20 34.5 2 34.5 2 44.5 C 2 55 21 56.5 21 69 C 21 80.5 1 80.5 1 71.5" />
+      <circle cx="44" cy="64" r="14.5" />
+      <path d="M 71.5 36.2 H 82 A 21.15 21.15 0 0 1 82 78.5 H 71.5 Z" />
+      <path d="M 114.5 64 H 143.5 A 14.5 14.5 0 1 0 139.8 73.7" />
+      <path d="M 168.5 54.5 C 168.5 48.2 154 48.2 154 55.5 C 154 62.5 169.5 63.5 169.5 72 C 169.5 79.8 153.5 79.8 153.5 73.2" />
+      <path d="M 182 50 V 78.5" />
+      <circle cx="182" cy="39" r="1.65" fill="currentColor" stroke="none" />
+      <circle cx="209.5" cy="64" r="14.5" />
+      <path d="M 224 49.5 V 80.5 C 224 92 214 96 207 96 C 201 96 197 93.4 195.3 90.2" />
+      <path d="M 237 49.5 V 78.5 M 237 62 A 12.5 12.5 0 0 1 262 62 V 78.5" />
+    </g>
+  </svg>
+)}
+<style>
+  .logo { display: block; height: auto; overflow: visible; }
+  .logo-dot { transition: transform .8s var(--ease); transform-box: fill-box; transform-origin: center; }
+  a:hover .logo-dot { transform: translate(-1.5px, 1.5px) scale(1.15); }
+</style>

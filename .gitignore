@@ -1,0 +1,15 @@
+# 原始素材（体积大，不进版本库；由图片脚本处理后输出到 public/）
+设计案例/
+*.zip
+.DS_Store
+
+# 构建产物与依赖
+node_modules/
+dist/
+.astro/
+
+# 图片脚本的增量缓存
+tools/.image-cache.json
+
+# 原始素材的真实文件名（含小区名、房号），只留本机
+tools/sources.local.json
