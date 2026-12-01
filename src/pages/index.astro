@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import Frame from '../components/Frame.astro';
@@ -80,7 +81,7 @@ const d = site.designer;
       const type = p.meta.find((m) => m.k === '类型')?.v ?? '';
       return (
         <article class={`work wrap ${i % 2 ? 'is-flip' : ''}`}>
-          <a href={`/works/${p.slug}/`} class="work-main" aria-label={`查看项目：${p.name} ${p.nameEn}`}>
+          <a href={u(`/works/${p.slug}/`)} class="work-main" aria-label={`查看项目：${p.name} ${p.nameEn}`}>
             <Frame offset="14px">
               <Pic img={cover} sizes="(min-width: 900px) 62vw, 100vw" class="work-cover" />
             </Frame>
@@ -88,15 +89,15 @@ const d = site.designer;
           <div class="work-text" data-reveal style="--d:200ms">
             <p class="work-no latin">{p.no}</p>
             <h3 class="work-name">
-              <a href={`/works/${p.slug}/`}>
+              <a href={u(`/works/${p.slug}/`)}>
                 <span class="serif zh">{p.name}</span>
                 <span class="latin en">{p.nameEn}</span>
               </a>
             </h3>
             <p class="work-sum">{p.summary}</p>
             <p class={`work-type ${isPlaceholder(type) ? 'ph' : ''}`}>{type}</p>
-            <a class="link" href={`/works/${p.slug}/`}>查看项目 <span class="arrow" aria-hidden="true">→</span></a>
-            <a href={`/works/${p.slug}/`} class="work-detail" tabindex="-1" aria-hidden="true">
+            <a class="link" href={u(`/works/${p.slug}/`)}>查看项目 <span class="arrow" aria-hidden="true">→</span></a>
+            <a href={u(`/works/${p.slug}/`)} class="work-detail" tabindex="-1" aria-hidden="true">
               <Pic img={detail} sizes="240px" ratio="4 / 5" alt="" />
             </a>
           </div>
@@ -161,7 +162,7 @@ const d = site.designer;
   <section class="person wrap" aria-labelledby="person-h">
     <div class="portrait" data-reveal>
       {d.portrait ? (
-        <img src={d.portrait} alt={d.name} loading="lazy" />
+        <img src={u(d.portrait)} alt={d.name} loading="lazy" />
       ) : (
         <div class="portrait-ph"><span>设计师照片<br /><small>竖幅 4:5 · 自然光 · 素墙背景</small></span></div>
       )}
@@ -174,7 +175,7 @@ const d = site.designer;
       </h2>
       <p class="role">{d.role}</p>
       <p class={isPlaceholder(d.bio[0]) ? 'ph' : ''}>{d.bio[0]}</p>
-      <a class="link" href="/about/">关于设计师 <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="link" href={u('/about/')}>关于设计师 <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 </Base>

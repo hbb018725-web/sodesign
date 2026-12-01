@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import { site, isPlaceholder } from '../data/site';
 const c = site.contact;
@@ -24,7 +25,7 @@ const brief = [
       <p class="lead" data-reveal>不必准备太周全，想到哪里聊到哪里。加微信时请备注「住宅设计」。</p>
       <p class="lead ph" data-reveal>〔可选：首次沟通是否收费、回复时间、接单区域与起接面积〕</p>
       <div class="qr" data-reveal>
-        {c.wechatQr ? <img src={c.wechatQr} alt="微信二维码" width="180" height="180" /> : <div class="qr-ph">微信二维码</div>}
+        {c.wechatQr ? <img src={u(c.wechatQr)} alt="微信二维码" width="180" height="180" /> : <div class="qr-ph">微信二维码</div>}
         <p class="eyebrow">Scan · 扫码添加微信</p>
       </div>
     </div>

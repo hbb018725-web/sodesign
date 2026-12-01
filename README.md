@@ -34,6 +34,10 @@ npm run images       # 从原始素材重新生成网站图片（见下）
 
 > 施工图截取时必须裁掉图签（含小区名、房号）。已有的两份图签均已裁除。
 
+## 预览
+
+推送到 `main` 后，`.github/workflows/pages.yml` 自动发布到 GitHub Pages（子路径 `/仓库名/`，带 noindex 不被搜索引擎收录）。本地模拟：`SITE_URL=https://xxx.github.io BASE_PATH=/sodesign NOINDEX=1 npm run build`。
+
 ## 上线前
 
 - 用 `SITE_URL=https://你的域名 npm run build` 构建，否则页面不带 canonical 和微信分享封面图。

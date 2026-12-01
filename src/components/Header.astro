@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Logo from './Logo.astro';
 const path = Astro.url.pathname;
 const nav = [
@@ -6,18 +7,18 @@ const nav = [
   { href: '/about/', zh: '关于', en: 'About' },
   { href: '/contact/', zh: '联系', en: 'Contact' },
 ];
-const active = (href: string) => path.startsWith(href);
+const active = (href: string) => path.startsWith(u(href));
 ---
 <header class="site-header" data-header>
   <div class="bar wrap">
-    <a href="/" class="brand" aria-label="SoDesign 首页">
+    <a href={u('/')} class="brand" aria-label="SoDesign 首页">
       <Logo variant="full" />
     </a>
     <nav aria-label="主导航">
       <ul>
         {nav.map((n) => (
           <li>
-            <a href={n.href} aria-current={active(n.href) ? 'page' : undefined}>
+            <a href={u(n.href)} aria-current={active(n.href) ? 'page' : undefined}>
               <span class="zh">{n.zh}</span>
               <span class="en">{n.en}</span>
             </a>

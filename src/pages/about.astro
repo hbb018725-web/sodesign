@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import { site, isPlaceholder } from '../data/site';
@@ -15,7 +16,7 @@ const services = [
 <Base title="关于" description={`${d.name}，SoDesign 主持设计师。`}>
   <section class="wrap intro">
     <div class="portrait" data-reveal>
-      {d.portrait ? <img src={d.portrait} alt={d.name} /> : (
+      {d.portrait ? <img src={u(d.portrait)} alt={d.name} /> : (
         <div class="portrait-ph"><span>设计师照片<br /><small>竖幅 4:5 · 自然光 · 素墙背景</small></span></div>
       )}
     </div>

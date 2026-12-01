@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
 import Frame from '../../components/Frame.astro';
@@ -40,7 +41,7 @@ const chapterId = (i: number) => `ch-${i + 1}`;
     <!-- 封面 -->
     <header class="cover wrap">
       <div class="cover-title" data-reveal>
-        <p class="eyebrow"><a href="/works/">Works</a><span class="dot"></span>{p.no}</p>
+        <p class="eyebrow"><a href={u('/works/')}>Works</a><span class="dot"></span>{p.no}</p>
         <h1>
           <span class="vertical zh">{p.name}</span>
           <span class="latin en">{p.nameEn}</span>
@@ -159,7 +160,7 @@ const chapterId = (i: number) => `ch-${i + 1}`;
     <p class="disclaimer wrap" data-reveal>本页图像均为设计效果图，实际完成效果以现场为准。项目信息已做匿名处理。</p>
 
     <!-- 下一个 -->
-    <a class="next wrap" href={`/works/${next.slug}/`}>
+    <a class="next wrap" href={u(`/works/${next.slug}/`)}>
       <span class="eyebrow"><span class="dot"></span>Next · {next.no}</span>
       <span class="next-name">
         <span class="serif zh">{next.name}</span>

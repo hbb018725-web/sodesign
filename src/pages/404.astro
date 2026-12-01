@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 ---
@@ -7,7 +8,7 @@ import Logo from '../components/Logo.astro';
     <div class="mark"><Logo variant="mark" /></div>
     <h1 class="serif">这扇门后面，什么也没有。</h1>
     <p class="latin">404 · Page not found</p>
-    <a class="link" href="/">回到首页 <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="link" href={u('/')}>回到首页 <span class="arrow" aria-hidden="true">→</span></a>
   </section>
 </Base>
 <style>

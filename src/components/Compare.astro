@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 // 拖动对比：同一机位、两种方案。键盘可用（←/→），也可直接点击任意位置。
 import type { Img } from '../lib/images';
 import { srcsetOf } from '../lib/images';
@@ -6,9 +7,9 @@ interface Props { a: Img; b: Img; labelA: string; labelB: string; caption?: stri
 const { a, b, labelA, labelB, caption } = Astro.props;
 ---
 <figure class="cmp" data-compare style={`--pos:50%;aspect-ratio:${a.width} / ${a.height};background-color:${a.color}`}>
-  <img class="cmp-b" src={b.src} srcset={srcsetOf(b)} sizes="(min-width: 1200px) 1200px, 100vw" width={b.width} height={b.height} alt={`${caption ?? ''}（${labelB}）`} loading="lazy" decoding="async" />
+  <img class="cmp-b" src={u(b.src)} srcset={srcsetOf(b)} sizes="(min-width: 1200px) 1200px, 100vw" width={b.width} height={b.height} alt={`${caption ?? ''}（${labelB}）`} loading="lazy" decoding="async" />
   <div class="cmp-a">
-    <img src={a.src} srcset={srcsetOf(a)} sizes="(min-width: 1200px) 1200px, 100vw" width={a.width} height={a.height} alt={`${caption ?? ''}（${labelA}）`} loading="lazy" decoding="async" />
+    <img src={u(a.src)} srcset={srcsetOf(a)} sizes="(min-width: 1200px) 1200px, 100vw" width={a.width} height={a.height} alt={`${caption ?? ''}（${labelA}）`} loading="lazy" decoding="async" />
   </div>
   <span class="tag tag-a">{labelA}</span>
   <span class="tag tag-b">{labelB}</span>

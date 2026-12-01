@@ -1,6 +1,7 @@
 ---
+import { u } from '../lib/url';
 import type { Img } from '../lib/images';
-import { srcsetOf } from '../lib/images';
+import { srcsetOf, largest } from '../lib/images';
 interface Props {
   img: Img;
   sizes?: string;
@@ -24,7 +25,7 @@ const altText = alt ?? img.alt;
   class={`pic ${cls}`}
   style={style}
   data-zoom={zoom ? '' : undefined}
-  data-full={zoom ? img.srcset[img.srcset.length - 1].src : undefined}
+  data-full={zoom ? largest(img) : undefined}
   data-srcset={zoom ? srcsetOf(img) : undefined}
   data-caption={zoom ? (caption ?? altText) : undefined}
   data-w={zoom ? img.width : undefined}
@@ -34,7 +35,7 @@ const altText = alt ?? img.alt;
   aria-label={zoom ? `放大查看：${altText}` : undefined}
 >
   <img
-    src={img.src}
+    src={u(img.src)}
     srcset={srcsetOf(img)}
     sizes={sizes}
     width={img.width}

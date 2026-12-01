@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
 import { projects } from '../../data/projects';
@@ -16,7 +17,7 @@ import { img } from '../../lib/images';
       const get = (k: string) => p.meta.find((m) => m.k === k)?.v ?? '';
       return (
         <li data-reveal style={`--d:${i * 120}ms`}>
-          <a href={`/works/${p.slug}/`} class="item">
+          <a href={u(`/works/${p.slug}/`)} class="item">
             <span class="no latin">{p.no}</span>
             <span class="name"><span class="serif zh">{p.name}</span><span class="latin en">{p.nameEn}</span></span>
             <span class="sum">{p.summary}</span>
