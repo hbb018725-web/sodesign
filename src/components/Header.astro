@@ -1,6 +1,8 @@
 ---
 import { u } from '../lib/url';
 import Logo from './Logo.astro';
+interface Props { themeToggle?: boolean }
+const { themeToggle = false } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
   { href: '/works/', zh: '作品', en: 'Works' },
@@ -26,8 +28,32 @@ const active = (href: string) => path.startsWith(u(href));
         ))}
       </ul>
     </nav>
+    {themeToggle && (
+      <button class="lamp" type="button" data-lamp aria-pressed="false" aria-label="夜间模式">
+        <span class="lamp-dot" aria-hidden="true"></span>
+        <span class="lamp-zh" aria-hidden="true"><b class="d">昼</b><i>/</i><b class="n">夜</b></span>
+      </button>
+    )}
   </div>
 </header>
+
+{themeToggle && (
+  <script>
+    const root = document.documentElement;
+    document.querySelectorAll<HTMLButtonElement>('[data-lamp]').forEach((btn) => {
+      const sync = () => btn.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      sync();
+      btn.addEventListener('click', () => {
+        const night = root.dataset.theme !== 'dark';
+        root.dataset.theme = night ? 'dark' : 'light';
+        try { localStorage.setItem('sd-theme', night ? 'night' : 'day'); } catch (e) { /* 隐私模式下不记住也无妨 */ }
+        sync();
+        document.dispatchEvent(new CustomEvent('sd:theme'));
+      });
+      document.addEventListener('sd:theme', sync);
+    });
+  </script>
+)}
 
 <style>
   .site-header {
@@ -61,7 +87,25 @@ const active = (href: string) => path.startsWith(u(href));
     transition: opacity .6s var(--ease), transform .6s var(--ease);
   }
   nav a:hover::before, nav a[aria-current="page"]::before { opacity: 1; transform: none; }
+  /* 昼 / 夜：一盏小灯。夜里圆点变暖、微微发光 */
+  .bar:has(.lamp) nav { margin-left: auto; }
+  .lamp { display: inline-flex; align-items: center; gap: 10px; padding: 8px 0 8px 4px; }
+  .lamp-dot {
+    width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--fg-soft); background: transparent;
+    transition: background-color .8s var(--ease), box-shadow .8s var(--ease), border-color .8s var(--ease);
+  }
+  .lamp-zh { font-family: var(--serif); font-size: 13px; letter-spacing: .2em; display: inline-flex; gap: 4px; color: var(--fg-faint); }
+  .lamp-zh b { font-weight: 400; transition: color .6s var(--ease); }
+  .lamp-zh i { font-style: normal; opacity: .5; }
+  .lamp[aria-pressed="false"] .d, .lamp[aria-pressed="true"] .n { color: var(--fg); }
+  .lamp[aria-pressed="true"] .lamp-dot {
+    background: #E8C891; border-color: #E8C891;
+    box-shadow: 0 0 0 3px rgba(232, 200, 145, .14), 0 0 14px 2px rgba(232, 200, 145, .45);
+  }
+  .lamp:hover .lamp-dot { border-color: var(--fg); }
   @media (max-width: 560px) {
+    .lamp-zh i, .lamp[aria-pressed="false"] .n, .lamp[aria-pressed="true"] .d { display: none; }
+    .bar { gap: 16px; }
     .brand { width: 116px; }
     .en { display: none; }
     .zh { font-size: 13px; letter-spacing: .24em; margin-right: -.24em; }

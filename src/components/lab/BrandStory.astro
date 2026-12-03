@@ -1,0 +1,264 @@
+---
+// 首页提案「素」：不放作品图。把 Logo 拆成五个字——人、屋、口、路、空——随滚动一笔一笔画出来，
+// 最后合成 Logo，落到「So，是素」。照进开口的那道光，按访客此刻的时间决定角度和颜色。
+const scenes = [
+  { k: '人', en: 'Person', h: '先有人。', p: '一个家，从住在里面的人开始：几个人，几点起床，谁在哪儿看书，东西习惯放在哪里。' },
+  { k: '屋', en: 'Walls', h: '再有屋。', p: '墙把一块地方围起来，但不围死。右边这面墙只画到 76%，剩下的 24%，留作开口。' },
+  { k: '口', en: 'Opening', h: '留一处开口，让日常进来。', p: '光、风、声音、回家的人，都从这里进来。', now: true },
+  { k: '路', en: 'Path', h: '路，顺着人的习惯走。', p: '先把动线理顺，再谈风格。从门口到餐桌，从床边到窗前，少绕一步。' },
+  { k: '空', en: 'Void', h: '中间空着，日子才住得进来。', p: '凿户牖以为室，当其无，有室之用。', cite: '《道德经》第十一章' },
+  { k: '素', en: 'So', h: 'So，是「素」。', p: '「素」在日文里读作 so。木是木，石是石；颜色退后一步，让光说话。', last: true },
+];
+// 人走的路：从屋子中央 → 沿 S 由下往上 → 回到 Logo 右上角的位置
+const route = 'M 60 60 C 52 64 40 66 37 73 C 37 82 55 82 55 70 C 55 57 38 55 38 44 C 38 34 54 34 54 42 C 56 24 80 22 91 31';
+const sRev = 'M 37 73 C 37 82 55 82 55 70 C 55 57 38 55 38 44 C 38 34 54 34 54 42';
+---
+<section class="bs" data-bs aria-label="SoDesign：一间屋的五个部分">
+  <div class="stage">
+    <div class="art">
+      <svg viewBox="8 8 104 104" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="beam-g" gradientUnits="userSpaceOnUse" x1="102" y1="92" x2="34" y2="92">
+            <stop offset="0" style="stop-color:var(--beam);stop-opacity:.95" />
+            <stop offset=".55" style="stop-color:var(--beam);stop-opacity:.35" />
+            <stop offset="1" style="stop-color:var(--beam);stop-opacity:0" />
+          </linearGradient>
+          <radialGradient id="void-g">
+            <stop offset="0" style="stop-color:var(--beam);stop-opacity:.55" />
+            <stop offset="1" style="stop-color:var(--beam);stop-opacity:0" />
+          </radialGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6" /></filter>
+        </defs>
+
+        <!-- 屋里稍暗一点，光照进来才看得出 -->
+        <rect x="18" y="18" width="84" height="84" class="room" />
+        <!-- 光：从右下角的开口照进来 -->
+        <g class="beam" data-beam>
+          <polygon points="102,82 102,102 40,112 24,64" fill="url(#beam-g)" filter="url(#soft)" />
+        </g>
+        <circle cx="77" cy="64" r="13" fill="url(#void-g)" class="void" />
+
+        <path d="M 18 18 H 102" class="ln" data-w="0" pathLength="1" />
+        <path d="M 102 18 V 82" class="ln" data-w="1" pathLength="1" />
+        <path d="M 102 102 H 18" class="ln" data-w="2" pathLength="1" />
+        <path d="M 18 102 V 18" class="ln" data-w="3" pathLength="1" />
+        <path d={sRev} class="ln s" data-s pathLength="1" />
+        <path d="M 77 49.5 A 14.5 14.5 0 1 1 76.99 49.5" class="ln o" data-o pathLength="1" />
+        <g class="dim">
+          <path d="M 107 18 V 82 M 105.6 18 H 108.4 M 105.6 82 H 108.4 M 107 82 V 102 M 105.6 102 H 108.4" />
+          <text x="109.5" y="51.5">76%</text>
+          <text x="109.5" y="93.5">24%</text>
+        </g>
+        <path d={route} class="route" data-route />
+        <circle r="3.2" cx="60" cy="60" class="dot" data-dot />
+      </svg>
+      <p class="mark-word latin" aria-hidden="true">SoDesign</p>
+    </div>
+
+    <div class="words">
+      {scenes.map((s, i) => (
+        <div class={`scene ${i === 0 ? 'is-on' : ''}`} data-scene={i}>
+          <p class="eyebrow"><span class="dot"></span>{String(i + 1).padStart(2, '0')} · {s.en}</p>
+          <p class="k serif" aria-hidden="true">{s.k}</p>
+          <h2 class="h serif">{s.h}</h2>
+          <p class="p">{s.p}</p>
+          {s.cite && <p class="cite">——{s.cite}</p>}
+          {s.now && <p class="now" data-now></p>}
+          {s.last && <p class="now">不把屋子填满。<br />完工那天，不该是这个家最满的一天。</p>}
+          {s.last && <p class="sign latin">SoDesign · 住宅室内设计 · 广州 23°08′N</p>}
+        </div>
+      ))}
+    </div>
+
+    <p class="hint" aria-hidden="true"><span class="hint-line"></span><span>往下</span></p>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-bs]');
+  if (root) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const walls = [...root.querySelectorAll<SVGPathElement>('[data-w]')];
+    const sPath = root.querySelector<SVGPathElement>('[data-s]')!;
+    const oPath = root.querySelector<SVGPathElement>('[data-o]')!;
+    const routeEl = root.querySelector<SVGPathElement>('[data-route]')!;
+    const dot = root.querySelector<SVGCircleElement>('[data-dot]')!;
+    const beam = root.querySelector<SVGGElement>('[data-beam]')!;
+    const scenes = [...root.querySelectorAll<HTMLElement>('[data-scene]')];
+    const total = routeEl.getTotalLength();
+    // 路线的三段：中央→S 下端；S；S 上端→右上角
+    const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    tmp.setAttribute('d', 'M 60 60 C 52 64 40 66 37 73');
+    const lenA = tmp.getTotalLength();
+    const lenS = sPath.getTotalLength();
+
+    // 此刻的光：按访客本地时间决定照进来的角度和颜色
+    const h = new Date().getHours() + new Date().getMinutes() / 60;
+    const night = h >= 19 || h < 6;
+    const dayT = Math.min(1, Math.max(0, (h - 6) / 13));
+    const angle = night ? 8 : -26 + 52 * dayT; // 早上光往上斜，傍晚往下斜
+    const warm = night ? '#F0BE78' : dayT < 0.2 ? '#FFF4DC' : dayT < 0.75 ? '#FFFBF1' : '#FBDDB0';
+    root.style.setProperty('--beam', warm);
+    beam.setAttribute('transform', `rotate(${angle.toFixed(1)} 102 92)`);
+    const cn = ['十二', '一', '两', '三', '四', '五', '六', '七', '八', '九', '十', '十一'];
+    const hr = Math.floor(h);
+    const period = hr < 5 ? '凌晨' : hr < 9 ? '早上' : hr < 12 ? '上午' : hr < 13 ? '中午' : hr < 18 ? '下午' : hr < 20 ? '傍晚' : '夜里';
+    const nowEl = root.querySelector<HTMLElement>('[data-now]');
+    if (nowEl) nowEl.textContent = night
+      ? `你打开的时候是${period}${cn[hr % 12]}点。这个时间，是屋里的灯从开口漏出去。`
+      : `你打开的时候是${period}${cn[hr % 12]}点。这个时间的光，大概就是这样斜着照进来的。`;
+
+    const seg = (p: number, a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const cuts = [0, 0.1, 0.32, 0.49, 0.68, 0.88];
+    let cur = 0, shown = 0, target = 0, raf = 0;
+
+    const draw = () => {
+      raf = 0;
+      shown += (target - shown) * (reduce ? 1 : 0.14);
+      if (Math.abs(target - shown) < 0.0004) shown = target;
+      const p = shown;
+      const ws = [[0.1, 0.16], [0.16, 0.21], [0.21, 0.26], [0.26, 0.31]];
+      // 线头有圆角/方角，长度为 0 时也会画出一个点，所以没开始画的线直接隐藏
+      const line = (el: SVGPathElement, t: number) => { el.style.strokeDashoffset = String(1 - t); el.style.opacity = t > 0.002 ? '1' : '0'; };
+      walls.forEach((w, i) => line(w, ease(seg(p, ws[i][0], ws[i][1]))));
+      root.style.setProperty('--room-o', ease(seg(p, 0.2, 0.33)).toFixed(3));
+      root.style.setProperty('--dim-o', (seg(p, 0.22, 0.3) * (1 - seg(p, 0.46, 0.52))).toFixed(3));
+      root.style.setProperty('--beam-o', (ease(seg(p, 0.33, 0.45)) * (1 - 0.35 * seg(p, 0.5, 0.6))).toFixed(3));
+      // 人：S 段沿路线走，再回到右上角
+      const walk = ease(seg(p, 0.5, 0.92)) * total;
+      const pt = routeEl.getPointAtLength(walk);
+      dot.setAttribute('cx', pt.x.toFixed(2));
+      dot.setAttribute('cy', pt.y.toFixed(2));
+      line(sPath, Math.min(1, Math.max(0, (walk - lenA) / lenS)));
+      line(oPath, ease(seg(p, 0.7, 0.82)));
+      root.style.setProperty('--void-o', (seg(p, 0.76, 0.86) * (1 - 0.6 * seg(p, 0.9, 1))).toFixed(3));
+      root.style.setProperty('--word-o', seg(p, 0.9, 0.98).toFixed(3));
+      root.style.setProperty('--hint-o', (1 - seg(p, 0, 0.04)).toFixed(3));
+      let n = 0;
+      cuts.forEach((c, i) => { if (p >= c) n = i; });
+      if (n !== cur) {
+        cur = n;
+        scenes.forEach((s, i) => s.classList.toggle('is-on', i === n));
+      }
+      if (shown !== target) raf = requestAnimationFrame(draw);
+    };
+    const read = () => {
+      const r = root.getBoundingClientRect();
+      target = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+    root.classList.add('is-live');
+    addEventListener('scroll', read, { passive: true });
+    addEventListener('resize', read);
+    read();
+  }
+</script>
+
+<style>
+  .bs { position: relative; height: 640svh; --beam: #FFF6E2; --beam-o: 1; --void-o: 1; --word-o: 1; --hint-o: 0; }
+  .stage {
+    position: sticky; top: 0; height: 100svh; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 5vw, 96px);
+    max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter);
+  }
+  .art { display: grid; justify-items: center; gap: 18px; }
+  .art svg { width: min(66svh, 42vw, 600px); height: auto; overflow: visible; }
+
+  .ln { stroke: var(--fg); stroke-width: .34; stroke-linecap: square; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .ln.s, .ln.o { stroke-linecap: round; stroke-width: .4; }
+  .route { stroke: none; }
+  .dot { fill: var(--dot); }
+  .room { fill: var(--room); }
+  .bs { --room: rgba(30, 29, 27, .11); }
+  :global(:root[data-theme="dark"]) .bs { --room: rgba(0, 0, 0, .32); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .bs { --room: rgba(0, 0, 0, .32); } }
+  .dim path { stroke: var(--dot); stroke-width: .25; }
+  .dim text { fill: var(--dot); font-family: var(--latin); font-size: 2.6px; letter-spacing: .1px; }
+  :global(.js) .bs .room, :global(.js) .bs .dim { opacity: 0; }
+  .bs.is-live .room { opacity: var(--room-o); }
+  .bs.is-live .dim { opacity: var(--dim-o); }
+  :global(.no-js) .bs .dim { display: none; }
+  .mark-word { font-size: 13px; letter-spacing: .6em; margin-right: -.6em; color: var(--fg-soft); opacity: var(--word-o); }
+
+  /* 有脚本：线先藏起来，等滚动一笔笔画 */
+  :global(.js) .bs .ln { stroke-dashoffset: 1; opacity: 0; }
+  :global(.js) .bs .beam, :global(.js) .bs .void { opacity: 0; }
+  .bs.is-live .beam { opacity: var(--beam-o); }
+  .bs.is-live .void { opacity: var(--void-o); }
+  /* 没有脚本：直接显示完整 Logo 和全部文字 */
+  :global(.no-js) .bs { height: auto; }
+  :global(.no-js) .bs .stage { position: static; height: auto; padding-block: var(--space-1); align-items: start; }
+  :global(.no-js) .bs .art { position: sticky; top: calc(var(--header-h) + 24px); }
+  :global(.no-js) .bs .dot { transform: translate(31px, -29px); }
+  :global(.no-js) .bs .scene { position: static; opacity: 1; transform: none; margin-bottom: 56px; }
+  :global(.no-js) .bs .words { min-height: 0; }
+  :global(.no-js) .bs .hint { display: none; }
+
+  /* 进场：人先出现，轻轻呼吸 */
+  .bs.is-live .dot { animation: dot-in 1.6s var(--ease) both, breathe 3.2s ease-in-out 1.6s infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes dot-in { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+  @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+  .words { position: relative; min-height: 22em; }
+  .scene {
+    position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; gap: 18px;
+    opacity: 0; transform: translateY(12px); transition: opacity 1s var(--ease), transform 1s var(--ease);
+    pointer-events: none;
+  }
+  .scene.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  .k { font-size: clamp(72px, 9vw, 140px); font-weight: 300; line-height: 1; color: var(--fg); margin-block: 6px 4px; }
+  .h { font-size: clamp(22px, 2.4vw, 34px); font-weight: 300; letter-spacing: .16em; line-height: 1.6; }
+  .p { color: var(--fg-soft); max-width: 24em; }
+  .cite, .sign { font-size: 12px; color: var(--fg-faint); letter-spacing: .16em; }
+  .sign { text-transform: uppercase; letter-spacing: .3em; margin-top: 12px; }
+  .now { font-family: var(--serif); font-size: 14px; color: var(--fg); letter-spacing: .1em; padding-left: 14px; border-left: 1px solid var(--dot); max-width: 24em; }
+
+  .hint {
+    position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px;
+    font-family: var(--serif); font-size: 12px; letter-spacing: .4em; color: var(--fg-faint); writing-mode: vertical-rl;
+    opacity: var(--hint-o);
+  }
+  .bs.is-live { --hint-o: 1; }
+  .hint-line { width: 1px; height: 36px; background: var(--line-strong); transform-origin: top; animation: drip 2.4s var(--ease) infinite; }
+  @keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* 页头是透明叠在上面的：舞台从页面顶端算起，打开时和滚动中位置一致，不会先往下错一截 */
+  .bs { margin-top: calc(var(--header-h) * -1); }
+  .stage { padding-top: var(--header-h); }
+  :global(.no-js) .bs { margin-top: 0; }
+
+  /* 手机：上图下文，按屏幕高度分配，最长的「素」一幕在 iPhone SE 上也放得下 */
+  @media (max-width: 900px) {
+    .bs { height: 560svh; }
+    .stage {
+      /* 文字区最多 300px，长屏手机上整组居中，不会下面空一大截 */
+      grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 300px); align-content: center; align-items: start;
+      gap: 14px; padding-top: calc(var(--header-h) + 6px); padding-bottom: 20px;
+    }
+    .art svg { width: min(72vw, 36svh); }
+    .mark-word { display: none; }
+    .dim text { font-size: 3.6px; }
+    .words { min-height: 0; height: 100%; }
+    .scene { align-content: start; gap: 10px; }
+    .k { font-size: 48px; margin: 0; }
+    .h { font-size: 19px; line-height: 1.5; letter-spacing: .12em; }
+    .p { font-size: 14px; line-height: 1.8; }
+    .now { font-size: 13px; line-height: 1.8; }
+    .sign { margin-top: 4px; letter-spacing: .2em; }
+    /* 「往下」挪到右下角，不压正文 */
+    .hint { left: auto; right: var(--gutter); bottom: 20px; transform: none; }
+  }
+  @media (max-width: 900px) and (max-height: 720px) {
+    .stage { gap: 10px; }
+    .art svg { width: min(68vw, 31svh); }
+    .scene { gap: 8px; }
+    .k { font-size: 40px; }
+    .h { font-size: 18px; }
+    .p { font-size: 13.5px; line-height: 1.75; }
+  }
+  :global(.no-js) .bs .stage { padding-bottom: var(--space-1); }
+  @media (prefers-reduced-motion: reduce) {
+    .bs.is-live .dot, .hint-line { animation: none; }
+  }
+</style>

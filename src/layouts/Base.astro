@@ -10,8 +10,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 
-interface Props { title?: string; description?: string; ogImage?: string; bodyClass?: string; compactFooter?: boolean }
-const { title, description = site.description, ogImage = '/og.jpg', bodyClass = '', compactFooter = false } = Astro.props;
+interface Props { title?: string; description?: string; ogImage?: string; bodyClass?: string; compactFooter?: boolean; themeToggle?: boolean }
+const { title, description = site.description, ogImage = '/og.jpg', bodyClass = '', compactFooter = false, themeToggle = false } = Astro.props;
 const fullTitle = title ? `${title} · SoDesign` : site.title;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
 const og = Astro.site ? new URL(u(ogImage), Astro.site) : null;
@@ -43,10 +43,20 @@ const noindex = import.meta.env.NOINDEX === '1';
         setTimeout(function () { if (!window.__sodesign) d.classList.replace('js', 'no-js'); }, 2500);
       })(document.documentElement);
     </script>
+    {themeToggle && (
+      <script is:inline>
+        // 昼 / 夜：先看访客自己选过没有；没选过就按当地时间（19:00–6:00 为夜）。在绘制前设好，避免闪白。
+        (function (d) {
+          var t; try { t = localStorage.getItem('sd-theme'); } catch (e) {}
+          if (t !== 'day' && t !== 'night') { var h = new Date().getHours(); t = h >= 19 || h < 6 ? 'night' : 'day'; }
+          d.setAttribute('data-theme', t === 'night' ? 'dark' : 'light');
+        })(document.documentElement);
+      </script>
+    )}
   </head>
   <body class={bodyClass}>
     <a class="skip" href="#main">跳到正文</a>
-    <Header />
+    <Header themeToggle={themeToggle} />
     <main id="main">
       <slot />
     </main>

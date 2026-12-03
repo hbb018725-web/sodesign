@@ -1,0 +1,207 @@
+---
+// 首页提案「素」：不放作品图，只用 Logo、光、线、颜色和文字讲品牌。
+import { u } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import BrandStory from '../../components/lab/BrandStory.astro';
+import { projects } from '../../data/projects';
+import manifest from '../../data/images.json';
+
+type M = Record<string, { images: { id: string; color: string }[]; drawings: unknown[] }>;
+const m = manifest as unknown as M;
+
+// 每套房子的颜色：取全部效果图的平均色，从深到浅排开
+const lum = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16);
+  return 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
+};
+const works = projects.map((p) => {
+  const imgs = m[p.slug].images.filter((i) => !i.id.startsWith('cmp-'));
+  return {
+    ...p,
+    colors: imgs.map((i) => i.color).sort((a, b) => lum(a) - lum(b)),
+    count: imgs.length,
+    sheets: m[p.slug].drawings.length,
+  };
+});
+
+// 「材」：一组木纹线，确定性生成（每次构建都一样）
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const grain = Array.from({ length: 26 }, (_, i) => {
+  const y = 6 + i * 3.6 + rnd() * 1.2;
+  const a = 0.6 + rnd() * 2.2, f = 0.035 + rnd() * 0.03, ph = rnd() * 6.28;
+  const pts = Array.from({ length: 41 }, (_, k) => {
+    const x = k * 2.5;
+    const knot = Math.exp(-((x - 62) ** 2 + (y - 48) ** 2) / 260) * 7; // 一个木节，周围的纹绕开它
+    return `${x.toFixed(1)},${(y + Math.sin(x * f + ph) * a - knot * Math.sign(y - 48)).toFixed(2)}`;
+  });
+  return { d: `M ${pts.join(' L ')}`, o: (0.35 + rnd() * 0.5).toFixed(2), w: (0.25 + rnd() * 0.35).toFixed(2) };
+});
+// 「间」：格栅的节奏，疏密不一
+const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
+---
+<Base title="首页提案 · 素" themeToggle>
+  <BrandStory />
+
+  <!-- 光 / 材 / 间：三个抽象的小装置 -->
+  <section class="tri wrap" aria-labelledby="tri-h">
+    <div class="tri-head">
+      <p class="eyebrow"><span class="dot"></span>How We Work</p>
+      <h2 id="tri-h" class="serif">三件事</h2>
+    </div>
+    <ol class="tri-list">
+      <li>
+        <div class="box light" aria-hidden="true"><span class="sun"></span></div>
+        <p class="ch serif">光<span class="latin">Light</span></p>
+        <p class="lead serif">光有深浅就好。</p>
+        <p class="t">灯藏在梁间与柜底，日光隔着纱帘和格栅进来。屋子不必太亮。</p>
+      </li>
+      <li>
+        <div class="box grain" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            {grain.map((g) => <path d={g.d} style={`opacity:${g.o};stroke-width:${g.w}`} />)}
+          </svg>
+        </div>
+        <p class="ch serif">材<span class="latin">Material</span></p>
+        <p class="lead serif">手碰到的地方，留给材料。</p>
+        <p class="t">木、石、纸、布。少一层多余的覆饰，让纹理和颜色留在原处。</p>
+      </li>
+      <li>
+        <div class="box ma" aria-hidden="true">
+          {bars.map((b, i) => <><span class="bar"></span><span class="gap" style={`--g:${b}`}></span></>)}
+          <span class="bar"></span>
+        </div>
+        <p class="ch serif">间<span class="latin">Ma</span></p>
+        <p class="lead serif">间，是留给人的余地。</p>
+        <p class="t">一条走廊、一块不摆家具的空地。人走过、停下、转身，都需要它。</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 作品：只有名字和颜色，图留到作品页 -->
+  <section class="idx wrap" aria-labelledby="idx-h">
+    <div class="idx-head">
+      <p class="eyebrow"><span class="dot"></span>Selected Works</p>
+      <h2 id="idx-h" class="serif">三个家</h2>
+      <p class="idx-lead">这里不放照片。每条颜色，是那套房子全部效果图的颜色，从深到浅排开。</p>
+    </div>
+    <ol class="rows">
+      {works.map((w) => (
+        <li>
+          <a class="row" href={u(`/works/${w.slug}/`)}>
+            <span class="no latin">{w.no}</span>
+            <span class="nm"><span class="zh serif">{w.name}</span><span class="en latin">{w.nameEn}</span></span>
+            <span class="kana serif">{w.kana}</span>
+            <span class="meta">{w.count} 张效果图{w.sheets ? ` · ${w.sheets} 张平面图` : ''}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+            <span class="swatch" aria-hidden="true">
+              {w.colors.map((c) => <i style={`background:${c}`}></i>)}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<style>
+  /* 光 / 材 / 间 */
+  .tri { padding-block: var(--space-2); border-top: 1px solid var(--line); }
+  .tri-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--space-1); }
+  .tri-head h2 { font-size: 15px; font-weight: 400; letter-spacing: .5em; }
+  .tri-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 72px); }
+  .tri-list li { display: grid; gap: 14px; align-content: start; }
+  .box { aspect-ratio: 4 / 5; position: relative; overflow: hidden; background: var(--surface); margin-bottom: 18px; }
+  .ch { font-size: 34px; font-weight: 300; display: flex; align-items: baseline; gap: 16px; }
+  .ch .latin { font-size: 11px; text-transform: uppercase; color: var(--fg-faint); }
+  .lead { font-size: 17px; letter-spacing: .14em; }
+  .t { font-size: 14px; color: var(--fg-soft); }
+
+  /* 光：一块斜斜的日光，隔着格栅，慢慢走过墙面 */
+  .sun {
+    position: absolute; top: -10%; left: -30%; width: 70%; height: 120%;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 18px, rgba(30, 29, 27, .07) 18px 22px),
+      linear-gradient(180deg, rgba(255, 246, 226, .95), rgba(255, 238, 205, .55));
+    clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%);
+    filter: blur(1.2px);
+    animation: sun 22s ease-in-out infinite alternate;
+  }
+  :global(:root[data-theme="dark"]) .sun { background: repeating-linear-gradient(90deg, transparent 0 18px, rgba(0, 0, 0, .25) 18px 22px), linear-gradient(180deg, rgba(240, 190, 120, .55), rgba(240, 190, 120, .12)); }
+  @keyframes sun { from { transform: translateX(0); } to { transform: translateX(105%); } }
+
+  /* 材：木纹 */
+  .grain svg { position: absolute; inset: -4%; width: 108%; height: 108%; transition: transform 2.4s var(--ease); }
+  .grain path { fill: none; stroke: var(--dot); }
+  .tri-list li:hover .grain svg { transform: translateX(-3%) scaleY(1.03); }
+
+  /* 间：格栅，靠近时间隔慢慢张开 */
+  .ma { display: flex; align-items: stretch; padding: 12% 10%; }
+  .bar { width: 2px; background: var(--fg); opacity: .78; flex: none; }
+  .gap { flex: var(--g) 1 0; transition: flex-grow 1.6s var(--ease); }
+  .tri-list li:hover .gap { flex-grow: calc(var(--g) * var(--g)); }
+
+  /* 作品目录 */
+  .idx { padding-block: var(--space-1) var(--space-2); }
+  .idx-head { display: grid; gap: 18px; margin-bottom: var(--space-1); max-width: 40em; }
+  .idx-head h2 { font-size: clamp(28px, 3.2vw, 46px); font-weight: 300; letter-spacing: .2em; }
+  .idx-lead { color: var(--fg-soft); }
+  .rows { border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: 3em minmax(10em, 1.2fr) 1.6fr auto 2em; align-items: baseline;
+    column-gap: clamp(16px, 3vw, 48px); padding-block: clamp(28px, 4vw, 48px) 0;
+  }
+  .no { font-size: 12px; color: var(--fg-faint); }
+  .nm { display: grid; gap: 6px; }
+  .zh { font-size: clamp(36px, 4.4vw, 64px); font-weight: 300; letter-spacing: .2em; line-height: 1.1; }
+  .en { font-size: 11px; text-transform: uppercase; color: var(--fg-faint); }
+  .kana { color: var(--fg-soft); font-size: 15px; letter-spacing: .14em; }
+  .meta { font-size: 12px; color: var(--fg-faint); letter-spacing: .14em; white-space: nowrap; }
+  .row .arrow { transition: transform .7s var(--ease); }
+  .row:hover .arrow { transform: translateX(6px); }
+  .swatch {
+    grid-column: 1 / -1; display: flex; height: 10px; margin-top: clamp(22px, 3vw, 36px);
+    transition: height 1.2s var(--ease); border-bottom: 1px solid var(--line);
+  }
+  .swatch i { flex: 1; }
+  .row:hover .swatch, .row:focus-visible .swatch { height: clamp(80px, 12vw, 160px); }
+
+  @media (max-width: 900px) {
+    .tri-list { grid-template-columns: 1fr; gap: 64px; }
+    .box { aspect-ratio: 4 / 3; }
+    .row { grid-template-columns: 2.4em 1fr auto; row-gap: 10px; }
+    .kana { grid-column: 2 / -1; }
+    .meta { grid-column: 2 / -1; }
+    .row .arrow { grid-row: 1; grid-column: 3; }
+    .swatch { height: 28px; }
+  }
+  /* 手机没有悬停：滑到屏幕中间时，木纹和格栅自己动一下；颜色带固定展开一些 */
+  .tri-list li.is-near .grain svg { transform: translateX(-3%) scaleY(1.03); }
+  .tri-list li.is-near .gap { flex-grow: calc(var(--g) * var(--g)); }
+  @media (hover: none) {
+    .swatch, .row:hover .swatch, .row:focus-visible .swatch { height: 52px; }
+  }
+
+  @media (max-width: 560px) {
+    .tri-head { display: grid; gap: 14px; }
+    .tri-list { gap: 56px; }
+    .ch { font-size: 30px; }
+    .row { column-gap: 14px; }
+    .zh { font-size: 34px; letter-spacing: .14em; }
+    .meta { white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sun { animation: none; transform: translateX(50%); }
+  }
+</style>
+
+<script>
+  // 触屏没有悬停：用「滑到屏幕中间」代替
+  if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.target.classList.toggle('is-near', e.isIntersecting)),
+      { rootMargin: '-30% 0px -30% 0px' },
+    );
+    document.querySelectorAll('.tri-list li').forEach((el) => io.observe(el));
+  }
+</script>
