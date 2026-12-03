@@ -268,6 +268,11 @@ const sRev = 'M 37 73 C 37 82 55 82 55 70 C 55 57 38 55 38 44 C 38 34 54 34 54 4
     .p, .now { font-size: 12.5px; line-height: 1.65; }
     .hint { display: none; }
   }
+  /* 极矮的横屏（老款小手机带工具栏）：收掉署名和引文，正文完整 */
+  @media (max-width: 900px) and (max-height: 300px) and (orientation: landscape) {
+    .sign, .cite, .eyebrow { display: none; }
+    .stage { padding-top: calc(var(--header-h) - 16px); }
+  }
   :global(.no-js) .bs .stage { padding-bottom: var(--space-1); grid-template-rows: auto; }
   @media (max-width: 900px) { :global(.no-js) .bs .art { position: static; } }
   @media (prefers-reduced-motion: reduce) {
