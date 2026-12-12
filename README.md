@@ -19,10 +19,15 @@ npm run images       # 从原始素材重新生成网站图片（见下）
 |---|---|
 | 设计师姓名、简介、照片、联系方式、ICP 备案号 | `src/data/site.ts` |
 | 各案例的地点、面积、年份、阶段、文字 | `src/data/projects.ts` |
-| 首页流程第 05 步、关于页服务第 04 项 | `src/pages/index.astro`、`src/pages/about.astro` |
+| 关于页服务第 04 项 | `src/pages/about.astro` |
+| 首页「素」的六幕文案、「三件事」 | `src/components/BrandStory.astro`、`src/pages/index.astro` |
 | 联系页的「首次沟通 / 回复时间 / 接单范围」 | `src/pages/contact.astro` |
 
 照片与二维码放到 `public/img/about/`，再在 `site.ts` 里填路径。字段改成空字符串 `''` 时该行自动隐藏。
+
+## 首页
+
+首页不放作品照片：随滚动把 Logo 拆成「人、屋、口、路、空、素」六幕画出来，照进开口的光按访客当地时间变化；下面是「光 / 材 / 间」和只有颜色带的作品目录。昼 / 夜按当地时间自动切换（19:00–6:00 为夜），右上角可手动切换并记住。「So 是素（广州话读音相近）」是提案中的品牌诠释，需设计师确认。
 
 ## 图片
 

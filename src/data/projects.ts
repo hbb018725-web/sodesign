@@ -6,7 +6,7 @@ export interface Project {
   no: string;            // 序号
   name: string;          // 中文名
   nameEn: string;
-  kana?: string;         // 名字的出处或注解
+  motto?: string;         // 名字的出处或注解
   summary: string;       // 列表页一句话
   meta: { k: string; v: string }[];
   intro: string[];       // 详情页开篇
@@ -39,8 +39,8 @@ export const projects: Project[] = [
     no: '01',
     name: '和光',
     nameEn: 'Softened Light',
-    kana: '「和其光，同其尘。」——《道德经》第四章',
-    summary: '樱桃木、和纸质感的墙与纸灯：让光变柔的平层住宅。',
+    motto: '「和其光，同其尘。」——《道德经》第四章',
+    summary: '樱桃木、不反光的白墙与纸灯：让光变柔的平层住宅。',
     meta: [
       { k: '地点', v: '广州' },
       { k: '类型', v: '平层住宅' },
@@ -50,13 +50,13 @@ export const projects: Project[] = [
     ],
     intro: [
       '这间屋子不必太亮，把光收柔就好。',
-      '樱桃木饰面与家具定下整屋的暖色，墙面是和纸的质感；餐桌上方挂一盏纸灯笼，客厅立一盏落地纸灯，光落下来都不刺眼。玄关用细木格栅推拉门分出内外，客厅的长墙只放一条低矮的木柜，前面是一张墨绿色的布沙发。',
+      '樱桃木饰面与家具定下整屋的暖色，墙面留白、不反光；餐桌上方挂一盏圆纸灯，客厅立一盏落地灯，光落下来都不刺眼。走廊口装一扇木格玻璃门，客厅的长墙只放一条低矮的木柜，前面是一张墨绿色的布沙发。',
       '厨房吊柜的位置，做成一扇向上翻开的玻璃窗，墙上贴青绿色的方砖。做饭的人和客厅之间，只隔着一层光。',
     ],
     notes: [
       { k: '木', v: '樱桃木饰面与家具' },
-      { k: '纸', v: '和纸质感墙面、纸灯' },
-      { k: '格', v: '细木格栅推拉门' },
+      { k: '光', v: '圆纸灯、落地灯与柜底藏灯' },
+      { k: '格', v: '木格玻璃门' },
       { k: '瓷', v: '青绿色方形瓷砖' },
     ],
     cover: 'living-1',
@@ -67,14 +67,14 @@ export const projects: Project[] = [
         title: '起居',
         titleEn: 'Living',
         rows: [
-          { layout: 'wide-r', ids: ['living-2'], caption: '细木格栅推拉门后是玄关，樱桃木的暖色一直连到门框。' },
+          { layout: 'wide-r', ids: ['living-2'], caption: '电视墙旁立着一块打满圆孔的木板，右手边的壁龛里藏着灯。' },
         ],
       },
       {
         title: '餐与厨',
         titleEn: 'Dining & Kitchen',
         rows: [
-          { layout: 'pair', ids: ['dining', 'entry'], caption: '左：餐桌、纸灯笼与带灯的壁龛。右：玄关的镜子与悬空鞋柜，柜底藏一条灯带。' },
+          { layout: 'pair', ids: ['dining', 'entry'], caption: '左：餐桌、圆纸灯与带灯的壁龛。右：玄关的镜子与悬空鞋柜，柜底藏一条灯带。' },
           { layout: 'wide-l', ids: ['kitchen'], caption: '向上翻开的玻璃吊窗，把厨房和客厅连在一起。' },
         ],
       },
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     no: '02',
     name: '林隐',
     nameEn: 'Hidden Grove',
-    kana: '窗外是树，屋里是梁。',
+    motto: '窗外是树，屋里是梁。',
     summary: '一排排木梁，一条齐腰的长窗：朝向树林的家。',
     meta: [
       { k: '地点', v: '〔城市〕' },
@@ -129,9 +129,9 @@ export const projects: Project[] = [
         ],
       },
       {
-        title: '之间',
-        titleEn: 'In Between',
-        lead: '走廊、楼梯与一小块室内的绿。',
+        title: '过道',
+        titleEn: 'Passage',
+        lead: '走廊、楼梯，还有一块留给绿植的角落。',
         rows: [
           { layout: 'trio', ids: ['passage-1', 'passage-2', 'passage-3'], caption: '玻璃砖墙把光滤成一格一格；楼梯旁留出一方种植池。' },
         ],
@@ -143,7 +143,7 @@ export const projects: Project[] = [
     no: '03',
     name: '同檐',
     nameEn: 'Under One Eave',
-    kana: '三代人，一个屋檐。',
+    motto: '三代人，一个屋檐。',
     summary: '三层独栋，三代同住：一层共处，楼上各自起居。',
     meta: [
       { k: '地点', v: '〔城市〕' },

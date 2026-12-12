@@ -11,7 +11,7 @@ import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 
 interface Props { title?: string; description?: string; ogImage?: string; bodyClass?: string; compactFooter?: boolean; themeToggle?: boolean }
-const { title, description = site.description, ogImage = '/og.jpg', bodyClass = '', compactFooter = false, themeToggle = false } = Astro.props;
+const { title, description = site.description, ogImage = '/og.jpg', bodyClass = '', compactFooter = false, themeToggle = true } = Astro.props;
 const fullTitle = title ? `${title} · SoDesign` : site.title;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
 const og = Astro.site ? new URL(u(ogImage), Astro.site) : null;

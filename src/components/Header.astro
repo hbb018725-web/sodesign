@@ -2,7 +2,7 @@
 import { u } from '../lib/url';
 import Logo from './Logo.astro';
 interface Props { themeToggle?: boolean }
-const { themeToggle = false } = Astro.props;
+const { themeToggle = true } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
   { href: '/works/', zh: '作品', en: 'Works' },

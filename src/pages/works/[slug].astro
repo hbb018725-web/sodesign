@@ -46,7 +46,7 @@ const chapterId = (i: number) => `ch-${i + 1}`;
           <span class="vertical zh">{p.name}</span>
           <span class="latin en">{p.nameEn}</span>
         </h1>
-        {p.kana && <p class="kana serif">{p.kana}</p>}
+        {p.motto && <p class="motto serif">{p.motto}</p>}
       </div>
       <div class="cover-pic">
         <Frame offset="clamp(10px, 1.2vw, 18px)">
@@ -231,7 +231,7 @@ const chapterId = (i: number) => `ch-${i + 1}`;
   .cover-title h1 { display: flex; align-items: flex-start; gap: 18px; margin: 0; }
   .cover-title .zh { font-size: clamp(48px, 6.4vw, 104px); letter-spacing: .3em; font-weight: 300; line-height: 1; }
   .cover-title .en { writing-mode: vertical-rl; font-size: 11px; text-transform: uppercase; color: var(--fg-soft); }
-  .kana { writing-mode: vertical-rl; font-size: 13px; letter-spacing: .3em; color: var(--fg-faint); max-height: 22em; }
+  .motto { writing-mode: vertical-rl; font-size: 13px; letter-spacing: .3em; color: var(--fg-faint); max-height: 22em; }
   .cover-pic { align-self: center; }
 
   /* 档案 */
@@ -333,7 +333,7 @@ const chapterId = (i: number) => `ch-${i + 1}`;
     .cover { grid-template-columns: 1fr; }
     .cover-title { flex-direction: row; align-items: flex-end; }
     .cover-title .zh { font-size: 52px; }
-    .kana { display: none; }
+    .motto { display: none; }
     .dossier { grid-template-columns: 1fr; }
     .notes { grid-template-columns: repeat(2, 1fr); }
     .row { grid-template-columns: 1fr; }
