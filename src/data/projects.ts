@@ -217,3 +217,13 @@ export const projects: Project[] = [
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+// 一个案例在作品页上实际出现的全部效果图（封面 + 各章节 + 对比图）。
+// 首页的张数与色带、作品页的「图像 N 张」都从这里算，两处口径一致。
+export const shownImageIds = (p: Project): string[] => [
+  ...new Set([
+    p.cover,
+    ...p.chapters.flatMap((c) => c.rows.flatMap((r) => r.ids as string[])),
+    ...(p.compare?.pairs.flatMap((x) => [x.a, x.b]) ?? []),
+  ]),
+];

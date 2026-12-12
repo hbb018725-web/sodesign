@@ -3,19 +3,20 @@
 import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import BrandStory from '../components/BrandStory.astro';
-import { projects } from '../data/projects';
+import { projects, shownImageIds } from '../data/projects';
 import manifest from '../data/images.json';
 
 type M = Record<string, { images: { id: string; color: string }[]; drawings: unknown[] }>;
 const m = manifest as unknown as M;
 
-// 每套房子的颜色：取全部效果图的平均色，从深到浅排开
+// 每套房子的颜色：取作品页上全部效果图的平均色，从深到浅排开
 const lum = (hex: string) => {
   const n = parseInt(hex.slice(1), 16);
   return 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
 };
 const works = projects.map((p) => {
-  const imgs = m[p.slug].images.filter((i) => !i.id.startsWith('cmp-'));
+  const ids = new Set(shownImageIds(p));
+  const imgs = m[p.slug].images.filter((i) => ids.has(i.id));
   return {
     ...p,
     colors: imgs.map((i) => i.color).sort((a, b) => lum(a) - lum(b)),

@@ -5,7 +5,7 @@ import Pic from '../../components/Pic.astro';
 import Frame from '../../components/Frame.astro';
 import Compare from '../../components/Compare.astro';
 import Lightbox from '../../components/Lightbox.astro';
-import { projects, type Project } from '../../data/projects';
+import { projects, shownImageIds, type Project } from '../../data/projects';
 import { isPlaceholder } from '../../data/site';
 import { img, drawings } from '../../lib/images';
 
@@ -21,11 +21,7 @@ const { p, next } = Astro.props;
 const cover = img(p.slug, p.cover);
 const plans = drawings(p.slug);
 const nextCover = img(next.slug, next.cover);
-const total = new Set([
-  p.cover,
-  ...p.chapters.flatMap((c) => c.rows.flatMap((r) => r.ids as string[])),
-  ...(p.compare?.pairs.flatMap((x) => [x.a, x.b]) ?? []),
-]).size;
+const total = shownImageIds(p).length;
 
 const sizesFor: Record<string, string> = {
   full: '(min-width: 1680px) 1460px, 92vw',
@@ -310,6 +306,8 @@ const chapterId = (i: number) => `ch-${i + 1}`;
   .drawing { background: var(--drawing-bg); padding: clamp(16px, 4vw, 64px); }
   .drawing :global(.pic) { background: transparent !important; max-width: 1100px; margin-inline: auto; }
   .drawing :global(img) { mix-blend-mode: multiply; }
+  /* 夜：图纸反色。手动或按时间切到夜间时生效；没有选过时跟随系统 */
+  :global(:root[data-theme="dark"]) .drawing :global(img) { filter: invert(.9) sepia(.15); mix-blend-mode: screen; }
   @media (prefers-color-scheme: dark) {
     :global(:root:not([data-theme="light"])) .drawing :global(img) { filter: invert(.9) sepia(.15); mix-blend-mode: screen; }
   }
