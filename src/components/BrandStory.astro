@@ -17,42 +17,48 @@ const sRev = 'M 37 73 C 37 82 55 82 55 70 C 55 57 38 55 38 44 C 38 34 54 34 54 4
 <section class="bs" data-bs aria-label="SoDesign：一间屋，六个字">
   <div class="stage">
     <div class="art">
-      <svg viewBox="8 8 104 104" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="beam-g" gradientUnits="userSpaceOnUse" x1="102" y1="92" x2="34" y2="92">
-            <stop offset="0" style="stop-color:var(--beam);stop-opacity:.95" />
-            <stop offset=".55" style="stop-color:var(--beam);stop-opacity:.35" />
-            <stop offset="1" style="stop-color:var(--beam);stop-opacity:0" />
-          </linearGradient>
-          <radialGradient id="void-g">
-            <stop offset="0" style="stop-color:var(--beam);stop-opacity:.55" />
-            <stop offset="1" style="stop-color:var(--beam);stop-opacity:0" />
-          </radialGradient>
-          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6" /></filter>
-        </defs>
+      <div class="model" data-model>
+        <canvas aria-hidden="true"></canvas>
+        <svg viewBox="8 8 104 104" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="beam-g" gradientUnits="userSpaceOnUse" x1="102" y1="92" x2="34" y2="92">
+              <stop offset="0" style="stop-color:var(--beam);stop-opacity:.95" />
+              <stop offset=".55" style="stop-color:var(--beam);stop-opacity:.35" />
+              <stop offset="1" style="stop-color:var(--beam);stop-opacity:0" />
+            </linearGradient>
+            <radialGradient id="void-g">
+              <stop offset="0" style="stop-color:var(--beam);stop-opacity:.55" />
+              <stop offset="1" style="stop-color:var(--beam);stop-opacity:0" />
+            </radialGradient>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6" /></filter>
+          </defs>
 
-        <!-- 屋里稍暗一点，光照进来才看得出 -->
-        <rect x="18" y="18" width="84" height="84" class="room" />
-        <!-- 光：从右下角的开口照进来 -->
-        <g class="beam" data-beam>
-          <polygon points="102,82 102,102 40,112 24,64" fill="url(#beam-g)" filter="url(#soft)" />
-        </g>
-        <circle cx="77" cy="64" r="13" fill="url(#void-g)" class="void" />
+          <g class="plan">
+            <rect class="sheet" x="8" y="8" width="104" height="104" />
+            <!-- 屋里稍暗一点，光照进来才看得出 -->
+            <rect x="18" y="18" width="84" height="84" class="room" />
+            <!-- 光：从右下角的开口照进来 -->
+            <g class="beam" data-beam>
+              <polygon points="102,82 102,102 40,112 24,64" fill="url(#beam-g)" filter="url(#soft)" />
+            </g>
+            <circle cx="77" cy="64" r="13" fill="url(#void-g)" class="void" />
 
-        <path d="M 18 18 H 102" class="ln" data-w="0" pathLength="1" />
-        <path d="M 102 18 V 82" class="ln" data-w="1" pathLength="1" />
-        <path d="M 102 102 H 18" class="ln" data-w="2" pathLength="1" />
-        <path d="M 18 102 V 18" class="ln" data-w="3" pathLength="1" />
-        <path d={sRev} class="ln s" data-s pathLength="1" />
-        <path d="M 77 49.5 A 14.5 14.5 0 1 1 76.99 49.5" class="ln o" data-o pathLength="1" />
-        <g class="dim">
-          <path d="M 107 18 V 82 M 105.6 18 H 108.4 M 105.6 82 H 108.4 M 107 82 V 102 M 105.6 102 H 108.4" />
-          <text x="109.5" y="51.5">76%</text>
-          <text x="109.5" y="93.5">24%</text>
-        </g>
-        <path d={route} class="route" data-route />
-        <circle r="3.2" cx="60" cy="60" class="dot" data-dot />
-      </svg>
+            <path d="M 18 18 H 102" class="ln" data-w="0" pathLength="1" />
+            <path d="M 102 18 V 82" class="ln" data-w="1" pathLength="1" />
+            <path d="M 102 102 H 18" class="ln" data-w="2" pathLength="1" />
+            <path d="M 18 102 V 18" class="ln" data-w="3" pathLength="1" />
+            <path d={sRev} class="ln s" data-s pathLength="1" />
+            <path d="M 77 49.5 A 14.5 14.5 0 1 1 76.99 49.5" class="ln o" data-o pathLength="1" />
+            <circle r="3.2" cx="60" cy="60" class="dot" data-dot />
+          </g>
+          <g class="dim">
+            <path d="M 107 18 V 82 M 105.6 18 H 108.4 M 105.6 82 H 108.4 M 107 82 V 102 M 105.6 102 H 108.4" />
+            <text x="109.5" y="51.5">76%</text>
+            <text x="109.5" y="93.5">24%</text>
+          </g>
+          <path d={route} class="route" data-route />
+        </svg>
+      </div>
       <p class="mark-word latin" aria-hidden="true">SoDesign</p>
     </div>
 
@@ -75,96 +81,25 @@ const sRev = 'M 37 73 C 37 82 55 82 55 70 C 55 57 38 55 38 44 C 38 34 54 34 54 4
   </div>
 </section>
 
-<script>
-  const root = document.querySelector<HTMLElement>('[data-bs]');
-  if (root) {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const walls = [...root.querySelectorAll<SVGPathElement>('[data-w]')];
-    const sPath = root.querySelector<SVGPathElement>('[data-s]')!;
-    const oPath = root.querySelector<SVGPathElement>('[data-o]')!;
-    const routeEl = root.querySelector<SVGPathElement>('[data-route]')!;
-    const dot = root.querySelector<SVGCircleElement>('[data-dot]')!;
-    const beam = root.querySelector<SVGGElement>('[data-beam]')!;
-    const scenes = [...root.querySelectorAll<HTMLElement>('[data-scene]')];
-    const total = routeEl.getTotalLength();
-    // 路线的三段：中央→S 下端；S；S 上端→右上角
-    const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    tmp.setAttribute('d', 'M 60 60 C 52 64 40 66 37 73');
-    const lenA = tmp.getTotalLength();
-    const lenS = sPath.getTotalLength();
-
-    // 此刻的光：按访客本地时间决定照进来的角度和颜色
-    const h = new Date().getHours() + new Date().getMinutes() / 60;
-    const night = h >= 19 || h < 6;
-    const dayT = Math.min(1, Math.max(0, (h - 6) / 13));
-    const angle = night ? 8 : -26 + 52 * dayT; // 早上光往上斜，傍晚往下斜
-    const warm = night ? '#F0BE78' : dayT < 0.2 ? '#FFF4DC' : dayT < 0.75 ? '#FFFBF1' : '#FBDDB0';
-    root.style.setProperty('--beam', warm);
-    beam.setAttribute('transform', `rotate(${angle.toFixed(1)} 102 92)`);
-    const cn = ['十二', '一', '两', '三', '四', '五', '六', '七', '八', '九', '十', '十一'];
-    const hr = Math.floor(h);
-    const period = hr < 5 ? '凌晨' : hr < 9 ? '早上' : hr < 12 ? '上午' : hr < 13 ? '中午' : hr < 18 ? '下午' : hr < 20 ? '傍晚' : '夜里';
-    const nowEl = root.querySelector<HTMLElement>('[data-now]');
-    if (nowEl) nowEl.textContent = night
-      ? `${period}${cn[hr % 12]}点。屋里的灯亮着。`
-      : `${period}${cn[hr % 12]}点。天光落在屋里。`;
-
-    const seg = (p: number, a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)));
-    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const cuts = [0, 0.1, 0.32, 0.49, 0.68, 0.88];
-    let cur = 0, shown = 0, target = 0, raf = 0;
-
-    const draw = () => {
-      raf = 0;
-      shown += (target - shown) * (reduce ? 1 : 0.14);
-      if (Math.abs(target - shown) < 0.0004) shown = target;
-      const p = shown;
-      const ws = [[0.1, 0.16], [0.16, 0.21], [0.21, 0.26], [0.26, 0.31]];
-      // 线头有圆角/方角，长度为 0 时也会画出一个点，所以没开始画的线直接隐藏
-      const line = (el: SVGPathElement, t: number) => { el.style.strokeDashoffset = String(1 - t); el.style.opacity = t > 0.002 ? '1' : '0'; };
-      walls.forEach((w, i) => line(w, ease(seg(p, ws[i][0], ws[i][1]))));
-      root.style.setProperty('--room-o', ease(seg(p, 0.2, 0.33)).toFixed(3));
-      root.style.setProperty('--dim-o', (seg(p, 0.22, 0.3) * (1 - seg(p, 0.46, 0.52))).toFixed(3));
-      root.style.setProperty('--beam-o', (ease(seg(p, 0.33, 0.45)) * (1 - 0.35 * seg(p, 0.5, 0.6))).toFixed(3));
-      // 人：S 段沿路线走，再回到右上角
-      const walk = ease(seg(p, 0.5, 0.92)) * total;
-      const pt = routeEl.getPointAtLength(walk);
-      dot.setAttribute('cx', pt.x.toFixed(2));
-      dot.setAttribute('cy', pt.y.toFixed(2));
-      line(sPath, Math.min(1, Math.max(0, (walk - lenA) / lenS)));
-      line(oPath, ease(seg(p, 0.7, 0.82)));
-      root.style.setProperty('--void-o', (seg(p, 0.76, 0.86) * (1 - 0.6 * seg(p, 0.9, 1))).toFixed(3));
-      root.style.setProperty('--word-o', seg(p, 0.9, 0.98).toFixed(3));
-      root.style.setProperty('--hint-o', (1 - seg(p, 0, 0.04)).toFixed(3));
-      let n = 0;
-      cuts.forEach((c, i) => { if (p >= c) n = i; });
-      if (n !== cur) {
-        cur = n;
-        scenes.forEach((s, i) => s.classList.toggle('is-on', i === n));
-      }
-      if (shown !== target) raf = requestAnimationFrame(draw);
-    };
-    const read = () => {
-      const r = root.getBoundingClientRect();
-      target = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
-      if (!raf) raf = requestAnimationFrame(draw);
-    };
-    root.classList.add('is-live');
-    addEventListener('scroll', read, { passive: true });
-    addEventListener('resize', read);
-    read();
-  }
-</script>
-
 <style>
-  .bs { position: relative; height: 640svh; --beam: #FFF6E2; --beam-o: 1; --void-o: 1; --word-o: 1; --hint-o: 0; }
+  .bs { position: relative; height: 640svh; --beam: #FFF6E2; --morning: #FFF4DC; --noon: #FFFBF1; --evening: #FBDDB0; --lamp: #F0BE78; --beam-o: 1; --void-o: 1; --word-o: 1; --hint-o: 0; }
   .stage {
     position: sticky; top: 0; height: 100svh; overflow: hidden;
     display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 5vw, 96px);
     max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter);
   }
   .art { display: grid; justify-items: center; gap: 18px; }
-  .art svg { width: min(66svh, 42vw, 600px); height: auto; overflow: visible; }
+  .model { width: min(66svh, 42vw, 600px); position: relative; }
+  .model svg { display: block; position: relative; width: 100%; height: auto; overflow: visible; }
+  .model canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+  .model .sheet { display: none; }
+  .model.ready:not(.complete) .sheet { display: block; fill: var(--bg); }
+  /* SVG 自带纸底，在不透明模型上淡入，重合的细线不会在中途变浅。 */
+  .model.ready:not(.complete) canvas { opacity: 1; }
+  .model.ready .plan { opacity: calc(1 - var(--model-o)); }
+  .bs.is-live .model.ready .dot { animation: none; }
+  .bs.is-live .model.ready.flat :is(.room, .beam, .void) { opacity: 0; }
+  defs stop { transition: stop-color .6s var(--ease); }
 
   .ln { stroke: var(--fg); stroke-width: .34; stroke-linecap: square; stroke-dasharray: 1; stroke-dashoffset: 0; }
   .ln.s, .ln.o { stroke-linecap: round; stroke-width: .4; }
@@ -237,7 +172,7 @@ const sRev = 'M 37 73 C 37 82 55 82 55 70 C 55 57 38 55 38 44 C 38 34 54 34 54 4
       grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 300px); align-content: center; align-items: start;
       gap: 14px; padding-top: calc(var(--header-h) + 6px); padding-bottom: 20px;
     }
-    .art svg { width: min(72vw, 36svh); }
+    .model { width: min(72vw, 36svh); }
     .mark-word { display: none; }
     .dim text { font-size: 3.6px; }
     .words { min-height: 0; height: 100%; }
@@ -252,7 +187,7 @@ const sRev = 'M 37 73 C 37 82 55 82 55 70 C 55 57 38 55 38 44 C 38 34 54 34 54 4
   }
   @media (max-width: 900px) and (max-height: 720px) {
     .stage { gap: 10px; }
-    .art svg { width: min(68vw, 31svh); }
+    .model { width: min(68vw, 31svh); }
     .scene { gap: 8px; }
     .k { font-size: 40px; }
     .h { font-size: 18px; }
@@ -261,7 +196,7 @@ const sRev = 'M 37 73 C 37 82 55 82 55 70 C 55 57 38 55 38 44 C 38 34 54 34 54 4
   /* 手机横屏：太矮，改回左图右文 */
   @media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
     .stage { grid-template-columns: auto 1fr; grid-template-rows: minmax(0, 1fr); align-items: center; gap: 28px; padding-bottom: 12px; }
-    .art svg { width: min(56svh, 40vw); }
+    .model { width: min(56svh, 40vw); }
     .words { height: auto; min-height: 0; align-self: stretch; }
     .scene { align-content: center; gap: 6px; }
     .k { font-size: 32px; }

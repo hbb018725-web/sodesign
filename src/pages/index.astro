@@ -3,6 +3,7 @@
 import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import BrandStory from '../components/BrandStory.astro';
+import ThreeThings from '../components/ThreeThings.astro';
 import { projects, shownImageIds } from '../data/projects';
 import manifest from '../data/images.json';
 import type { Img } from '../lib/images';
@@ -30,58 +31,12 @@ const works = projects.map((p) => {
     sheets: m[p.slug].drawings.length,
   };
 });
-
-// 「材」：一组木纹线，确定性生成（每次构建都一样）
-let seed = 7;
-const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const grain = Array.from({ length: 26 }, (_, i) => {
-  const y = 6 + i * 3.6 + rnd() * 1.2;
-  const a = 0.6 + rnd() * 2.2, f = 0.035 + rnd() * 0.03, ph = rnd() * 6.28;
-  const pts = Array.from({ length: 41 }, (_, k) => {
-    const x = k * 2.5;
-    const knot = Math.exp(-((x - 62) ** 2 + (y - 48) ** 2) / 260) * 7; // 一个木节，周围的纹绕开它
-    return `${x.toFixed(1)},${(y + Math.sin(x * f + ph) * a - knot * Math.sign(y - 48)).toFixed(2)}`;
-  });
-  return { d: `M ${pts.join(' L ')}`, o: (0.35 + rnd() * 0.5).toFixed(2), w: (0.25 + rnd() * 0.35).toFixed(2) };
-});
-// 「间」：格栅的节奏，疏密不一
-const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
 ---
 <Base>
   <h1 class="visually-hidden">SoDesign · 住宅室内设计 · 广州</h1>
   <BrandStory />
 
-  <!-- 光 / 材 / 间：三个抽象的小装置 -->
-  <section class="tri wrap" aria-labelledby="tri-h">
-    <div class="tri-head">
-      <p class="eyebrow"><span class="dot"></span>How We Work</p>
-      <h2 id="tri-h" class="serif">三件事</h2>
-    </div>
-    <ol class="tri-list">
-      <li>
-        <div class="box light" aria-hidden="true"><span class="sun"></span></div>
-        <p class="ch serif">光<span class="latin">Light</span></p>
-        <p class="lead serif">光有深浅就好。</p>
-      </li>
-      <li>
-        <div class="box grain" aria-hidden="true">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-            {grain.map((g) => <path d={g.d} style={`opacity:${g.o};stroke-width:${g.w}`} />)}
-          </svg>
-        </div>
-        <p class="ch serif">材<span class="latin">Material</span></p>
-        <p class="lead serif">手碰到的地方，留给材料。</p>
-      </li>
-      <li>
-        <div class="box space" aria-hidden="true">
-          {bars.map((b, i) => <><span class="bar"></span><span class="gap" style={`--g:${b}`}></span></>)}
-          <span class="bar"></span>
-        </div>
-        <p class="ch serif">间<span class="latin">Space</span></p>
-        <p class="lead serif">空出来的地方，留给人。</p>
-      </li>
-    </ol>
-  </section>
+  <ThreeThings />
 
   <!-- 作品：每张效果图先是一道颜色，滚到这里时显影成图 -->
   <section class="idx wrap" aria-labelledby="idx-h">
@@ -114,41 +69,6 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
 </Base>
 
 <style>
-  /* 光 / 材 / 间 */
-  .tri { padding-block: var(--space-2); border-top: 1px solid var(--line); }
-  .tri-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--space-1); }
-  .tri-head h2 { font-size: 15px; font-weight: 400; letter-spacing: .5em; }
-  .tri-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 72px); }
-  .tri-list li { display: grid; gap: 14px; align-content: start; }
-  .box { aspect-ratio: 4 / 5; position: relative; overflow: hidden; background: var(--surface); margin-bottom: 18px; }
-  .ch { font-size: 34px; font-weight: 300; display: flex; align-items: baseline; gap: 16px; }
-  .ch .latin { font-size: 11px; text-transform: uppercase; color: var(--fg-faint); }
-  .lead { font-size: 17px; letter-spacing: .14em; }
-
-  /* 光：一块斜斜的日光，隔着格栅，慢慢走过墙面 */
-  .sun {
-    position: absolute; top: -10%; left: -30%; width: 70%; height: 120%;
-    background:
-      repeating-linear-gradient(90deg, transparent 0 18px, rgba(30, 29, 27, .07) 18px 22px),
-      linear-gradient(180deg, rgba(255, 246, 226, .95), rgba(255, 238, 205, .55));
-    clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%);
-    filter: blur(1.2px);
-    animation: sun 22s ease-in-out infinite alternate;
-  }
-  :global(:root[data-theme="dark"]) .sun { background: repeating-linear-gradient(90deg, transparent 0 18px, rgba(0, 0, 0, .25) 18px 22px), linear-gradient(180deg, rgba(240, 190, 120, .55), rgba(240, 190, 120, .12)); }
-  @keyframes sun { from { transform: translateX(0); } to { transform: translateX(105%); } }
-
-  /* 材：木纹 */
-  .grain svg { position: absolute; inset: -4%; width: 108%; height: 108%; transition: transform 2.4s var(--ease); }
-  .grain path { fill: none; stroke: var(--dot); }
-  .tri-list li:hover .grain svg { transform: translateX(-3%) scaleY(1.03); }
-
-  /* 间：格栅，靠近时间隔慢慢张开 */
-  .space { display: flex; align-items: stretch; padding: 12% 10%; }
-  .bar { width: 2px; background: var(--fg); opacity: .78; flex: none; }
-  .gap { flex: var(--g) 1 0; transition: flex-grow 1.6s var(--ease); }
-  .tri-list li:hover .gap { flex-grow: calc(var(--g) * var(--g)); }
-
   /* 作品目录 */
   .idx { padding-block: var(--space-1) var(--space-2); }
   .idx-head { display: grid; gap: 18px; margin-bottom: var(--space-1); max-width: 40em; }
@@ -204,22 +124,13 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
   }
 
   @media (max-width: 900px) {
-    .tri-list { grid-template-columns: 1fr; gap: 64px; }
-    .box { aspect-ratio: 4 / 3; }
     .row { grid-template-columns: 2.4em 1fr auto; row-gap: 10px; }
     .motto { grid-column: 2 / -1; }
     .meta { grid-column: 2 / -1; }
     .row .arrow { grid-row: 1; grid-column: 3; }
     .strip { height: 140px; gap: 1px; --base: 4px; }
   }
-  /* 手机没有悬停：滑到屏幕中间时，木纹和格栅自己动一下，竖条带一条条轮流展开 */
-  .tri-list li.is-near .grain svg { transform: translateX(-3%) scaleY(1.03); }
-  .tri-list li.is-near .gap { flex-grow: calc(var(--g) * var(--g)); }
-
   @media (max-width: 560px) {
-    .tri-head { display: grid; gap: 14px; }
-    .tri-list { gap: 56px; }
-    .ch { font-size: 30px; }
     .row { column-gap: 14px; }
     .zh { font-size: 34px; letter-spacing: .14em; }
     .meta { white-space: normal; }
@@ -228,13 +139,15 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
     .tag .latin { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .sun { animation: none; transform: translateX(50%); }
     .strip, .slit, .slit img, .slit::after, .tag { transition: none; }
     :global(.js) .strip:not(.is-in) .slit img { opacity: 1; filter: none; }
   }
 </style>
 
 <script>
+  // 两组二维装置先就绪，模型分别在空闲和接近视口时加载。
+  import('../scripts/home').catch(() => document.documentElement.classList.replace('js', 'no-js'));
+
   // 竖条带滚进来一大半时，颜色从深到浅显影成图（只显影一次）
   const strips = document.querySelectorAll<HTMLElement>('.strip');
   if ('IntersectionObserver' in window) {
@@ -283,26 +196,5 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue);
     pick();
-  }
-
-  // 触屏没有悬停：用「滑到屏幕中间」代替
-  if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
-    // 触发带是屏幕高度中间的 40%，用像素写，横竖屏切换时重建
-    let io: IntersectionObserver | undefined;
-    const watch = () => {
-      io?.disconnect();
-      const m = Math.round(innerHeight * 0.3);
-      io = new IntersectionObserver(
-        (es) => es.forEach((e) => e.target.classList.toggle('is-near', e.isIntersecting)),
-        { rootMargin: `-${m}px 0px -${m}px 0px` },
-      );
-      document.querySelectorAll('.tri-list li').forEach((el) => io!.observe(el));
-    };
-    watch();
-    let h = innerHeight, t = 0;
-    addEventListener('resize', () => {
-      clearTimeout(t);
-      t = window.setTimeout(() => { if (Math.abs(innerHeight - h) > 80) { h = innerHeight; watch(); } }, 250);
-    });
   }
 </script>
