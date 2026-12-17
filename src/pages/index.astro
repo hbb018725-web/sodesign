@@ -235,7 +235,7 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
   }
   @media (prefers-reduced-motion: reduce) {
     .sun { animation: none; transform: translateX(50%); }
-    .slit, .slit img, .tag { transition: none; }
+    .strip, .slit, .slit img, .slit::after, .tag { transition: none; }
     :global(.js) .strip:not(.is-in) .slit img { opacity: 1; filter: none; }
   }
 </style>
@@ -245,14 +245,15 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
   const strips = document.querySelectorAll<HTMLElement>('.strip');
   if ('IntersectionObserver' in window) {
     const dev = new IntersectionObserver(
-      (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); dev.unobserve(e.target); } }),
+      // 首次回调在条带只露出一点时也会报 isIntersecting，所以按比例判断
+      (es) => es.forEach((e) => { if (e.intersectionRatio >= 0.5) { e.target.classList.add('is-in'); dev.unobserve(e.target); } }),
       { threshold: 0.5 },
     );
     strips.forEach((el) => dev.observe(el));
   } else strips.forEach((el) => el.classList.add('is-in'));
 
   // 触屏：竖条带在屏幕中间时，每隔一会儿展开下一条，从深到浅轮流看
-  if (matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  if (matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const timers = new Map<Element, number>();
     const stop = (el: Element) => {
       clearInterval(timers.get(el));
@@ -270,11 +271,24 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
       step();
       timers.set(el, window.setInterval(step, 2200));
     };
-    const cyc = new IntersectionObserver(
-      (es) => es.forEach((e) => (e.isIntersecting ? !timers.has(e.target) && play(e.target) : stop(e.target))),
-      { rootMargin: '-40% 0px -40% 0px' }, // 只取屏幕正中一段，同一时间只有一条在轮播
-    );
-    strips.forEach((el) => cyc.observe(el));
+    // 只让离屏幕中心最近、且碰到屏幕正中 20% 那一段的条带轮播，同一时间只有一条
+    let raf = 0;
+    const pick = () => {
+      raf = 0;
+      const mid = innerHeight / 2, band = innerHeight * 0.1;
+      let best: Element | undefined, d = Infinity;
+      strips.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const dist = Math.abs(r.top + r.height / 2 - mid);
+        if (dist < d && dist < band + r.height / 2) { d = dist; best = el; }
+      });
+      timers.forEach((_, el) => el !== best && stop(el));
+      if (best && !timers.has(best)) play(best);
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(pick); };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    pick();
   }
 
   // 触屏没有悬停：用「滑到屏幕中间」代替
