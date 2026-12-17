@@ -1,15 +1,16 @@
 ---
-// 首页「素」：不放作品图，只用 Logo、光、线、颜色和文字讲品牌。
+// 首页「素」：先用 Logo、光、线和文字讲品牌；作品只露出由效果图排成的一条条竖条。
 import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import BrandStory from '../components/BrandStory.astro';
 import { projects, shownImageIds } from '../data/projects';
 import manifest from '../data/images.json';
+import type { Img } from '../lib/images';
 
-type M = Record<string, { images: { id: string; color: string }[]; drawings: unknown[] }>;
+type M = Record<string, { images: Img[]; drawings: Img[] }>;
 const m = manifest as unknown as M;
 
-// 每套房子的颜色：取作品页上全部效果图的平均色，从深到浅排开
+// 每套房子一条竖条带：作品页上的每张效果图占一条，先显示它的平均色，从深到浅排开，再显影成图
 const lum = (hex: string) => {
   const n = parseInt(hex.slice(1), 16);
   return 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
@@ -19,7 +20,12 @@ const works = projects.map((p) => {
   const imgs = m[p.slug].images.filter((i) => ids.has(i.id));
   return {
     ...p,
-    colors: imgs.map((i) => i.color).sort((a, b) => lum(a) - lum(b)),
+    shots: [...imgs]
+      .sort((a, b) => lum(a.color) - lum(b.color))
+      .map((i) => {
+        const s = i.srcset[0]; // 640 宽，竖条展开后也够用
+        return { color: i.color, room: i.floor ? `${i.floor}${i.room}` : i.room, src: u(s.src), w: s.w, h: Math.round((s.w * i.height) / i.width) };
+      }),
     count: imgs.length,
     sheets: m[p.slug].drawings.length,
   };
@@ -80,12 +86,12 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
     </ol>
   </section>
 
-  <!-- 作品：只有名字和颜色，图留到作品页 -->
+  <!-- 作品：每张效果图先是一道颜色，滚到这里时显影成图 -->
   <section class="idx wrap" aria-labelledby="idx-h">
     <div class="idx-head">
       <p class="eyebrow"><span class="dot"></span>Selected Works</p>
       <h2 id="idx-h" class="serif">三个家</h2>
-      <p class="idx-lead">先不放图。每条色带，取自那套房子全部效果图的颜色，从深到浅排开。</p>
+      <p class="idx-lead">每一道颜色，都取自一张效果图，从深到浅排开。画面就藏在颜色里。</p>
     </div>
     <ol class="rows">
       {works.map((w) => (
@@ -96,8 +102,13 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
             <span class="motto serif">{w.motto}</span>
             <span class="meta">{w.count} 张效果图{w.sheets ? ` · ${w.sheets} 张平面图` : ''}</span>
             <span class="arrow" aria-hidden="true">→</span>
-            <span class="swatch" aria-hidden="true">
-              {w.colors.map((c) => <i style={`background:${c}`}></i>)}
+            <span class="strip" aria-hidden="true" style={`--n:${w.shots.length}`}>
+              {w.shots.map((s, i) => (
+                <span class="slit" style={`--c:${s.color};--d:${(i / Math.max(1, w.shots.length - 1)).toFixed(3)}`}>
+                  <img src={s.src} alt="" width={s.w} height={s.h} loading="lazy" decoding="async" />
+                  <span class="tag"><i></i>{s.room}<span class="latin">{s.color}</span></span>
+                </span>
+              ))}
             </span>
           </a>
         </li>
@@ -161,12 +172,42 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
   .meta { font-size: 12px; color: var(--fg-faint); letter-spacing: .14em; white-space: nowrap; }
   .row .arrow { transition: transform .7s var(--ease); }
   .row:hover .arrow { transform: translateX(6px); }
-  .swatch {
-    grid-column: 1 / -1; display: flex; height: 10px; margin-top: clamp(22px, 3vw, 36px);
-    transition: height 1.2s var(--ease); border-bottom: 1px solid var(--line);
+  /* 竖条带：一条 = 一张效果图。先是平均色，显影后是这张图正中的一窄条 */
+  .strip {
+    --base: 6px; /* 显影后，每条底下留一道原来的颜色 */
+    grid-column: 1 / -1; display: flex; gap: 2px; height: clamp(120px, 13vw, 190px);
+    margin-top: clamp(22px, 3vw, 36px); transition: height 1.2s var(--ease);
   }
-  .swatch i { flex: 1; }
-  .row:hover .swatch, .row:focus-visible .swatch { height: clamp(80px, 12vw, 160px); }
+  .slit {
+    position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--c);
+    transition: flex-grow 1s var(--ease);
+  }
+  .slit img {
+    position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - var(--base)); object-fit: cover;
+    transition: opacity 1.4s ease, filter 1.8s ease; transition-delay: calc(var(--d) * 1.6s);
+  }
+  :global(.js) .strip:not(.is-in) .slit img { opacity: 0; filter: blur(8px); }
+  /* 展开的那一条：标出房间和它的颜色 */
+  .tag {
+    position: absolute; left: 12px; bottom: 10px; display: flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: .14em; color: #fff; white-space: nowrap;
+    text-shadow: 0 0 10px rgba(0, 0, 0, .55); opacity: 0; transition: opacity .5s ease;
+  }
+  /* 浅色的图上白字看不清：展开时底部压一层很淡的暗色 */
+  .slit::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: var(--base); height: 40%;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .32)); opacity: 0; transition: opacity .5s ease;
+  }
+  .tag { z-index: 1; font-variant-numeric: tabular-nums; }
+  .tag i { width: 9px; height: 9px; background: var(--c); box-shadow: 0 0 0 1px rgba(255, 255, 255, .8); }
+  .tag .latin { font-size: 11px; opacity: .85; }
+  .slit.on { flex-grow: calc(var(--n) * .45); }
+  .slit.on .tag, .slit.on::after { opacity: 1; transition-delay: .5s; }
+  @media (hover: hover) {
+    .row:hover .strip, .row:focus-visible .strip { height: clamp(200px, 24vw, 360px); }
+    .slit:hover { flex-grow: calc(var(--n) * .45); }
+    .slit:hover .tag, .slit:hover::after { opacity: 1; transition-delay: .5s; }
+  }
 
   @media (max-width: 900px) {
     .tri-list { grid-template-columns: 1fr; gap: 64px; }
@@ -175,14 +216,11 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
     .motto { grid-column: 2 / -1; }
     .meta { grid-column: 2 / -1; }
     .row .arrow { grid-row: 1; grid-column: 3; }
-    .swatch { height: 28px; }
+    .strip { height: 140px; gap: 1px; --base: 4px; }
   }
-  /* 手机没有悬停：滑到屏幕中间时，木纹和格栅自己动一下；颜色带固定展开一些 */
+  /* 手机没有悬停：滑到屏幕中间时，木纹和格栅自己动一下，竖条带一条条轮流展开 */
   .tri-list li.is-near .grain svg { transform: translateX(-3%) scaleY(1.03); }
   .tri-list li.is-near .gap { flex-grow: calc(var(--g) * var(--g)); }
-  @media (hover: none) {
-    .swatch, .row:hover .swatch, .row:focus-visible .swatch { height: 52px; }
-  }
 
   @media (max-width: 560px) {
     .tri-head { display: grid; gap: 14px; }
@@ -191,13 +229,54 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
     .row { column-gap: 14px; }
     .zh { font-size: 34px; letter-spacing: .14em; }
     .meta { white-space: normal; }
+    .strip { height: 120px; }
+    .tag { left: 8px; bottom: 10px; font-size: 11px; gap: 6px; }
+    .tag .latin { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .sun { animation: none; transform: translateX(50%); }
+    .slit, .slit img, .tag { transition: none; }
+    :global(.js) .strip:not(.is-in) .slit img { opacity: 1; filter: none; }
   }
 </style>
 
 <script>
+  // 竖条带滚进来一大半时，颜色从深到浅显影成图（只显影一次）
+  const strips = document.querySelectorAll<HTMLElement>('.strip');
+  if ('IntersectionObserver' in window) {
+    const dev = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); dev.unobserve(e.target); } }),
+      { threshold: 0.5 },
+    );
+    strips.forEach((el) => dev.observe(el));
+  } else strips.forEach((el) => el.classList.add('is-in'));
+
+  // 触屏：竖条带在屏幕中间时，每隔一会儿展开下一条，从深到浅轮流看
+  if (matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const timers = new Map<Element, number>();
+    const stop = (el: Element) => {
+      clearInterval(timers.get(el));
+      timers.delete(el);
+      el.querySelector('.slit.on')?.classList.remove('on');
+    };
+    const play = (el: Element) => {
+      const slits = el.querySelectorAll('.slit');
+      let i = -1;
+      const step = () => {
+        slits[i]?.classList.remove('on');
+        i = (i + 1) % slits.length;
+        slits[i].classList.add('on');
+      };
+      step();
+      timers.set(el, window.setInterval(step, 2200));
+    };
+    const cyc = new IntersectionObserver(
+      (es) => es.forEach((e) => (e.isIntersecting ? !timers.has(e.target) && play(e.target) : stop(e.target))),
+      { rootMargin: '-40% 0px -40% 0px' }, // 只取屏幕正中一段，同一时间只有一条在轮播
+    );
+    strips.forEach((el) => cyc.observe(el));
+  }
+
   // 触屏没有悬停：用「滑到屏幕中间」代替
   if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
     // 触发带是屏幕高度中间的 40%，用像素写，横竖屏切换时重建
