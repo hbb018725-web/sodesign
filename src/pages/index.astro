@@ -62,7 +62,6 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
         <div class="box light" aria-hidden="true"><span class="sun"></span></div>
         <p class="ch serif">光<span class="latin">Light</span></p>
         <p class="lead serif">光有深浅就好。</p>
-        <p class="t">灯藏在梁间与柜底，日光隔着纱帘和玻璃砖进来。屋子不必太亮。</p>
       </li>
       <li>
         <div class="box grain" aria-hidden="true">
@@ -72,7 +71,6 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
         </div>
         <p class="ch serif">材<span class="latin">Material</span></p>
         <p class="lead serif">手碰到的地方，留给材料。</p>
-        <p class="t">木、石、砖、布。少做多余的遮盖，让纹理和颜色留在原处。</p>
       </li>
       <li>
         <div class="box space" aria-hidden="true">
@@ -81,7 +79,6 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
         </div>
         <p class="ch serif">间<span class="latin">Space</span></p>
         <p class="lead serif">空出来的地方，留给人。</p>
-        <p class="t">一条走廊、一块不摆家具的空地。人走过、停下、转身，都需要它。</p>
       </li>
     </ol>
   </section>
@@ -91,7 +88,6 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
     <div class="idx-head">
       <p class="eyebrow"><span class="dot"></span>Selected Works</p>
       <h2 id="idx-h" class="serif">三个家</h2>
-      <p class="idx-lead">每一道颜色，都取自一张效果图，从深到浅排开。画面就藏在颜色里。</p>
     </div>
     <ol class="rows">
       {works.map((w) => (
@@ -128,7 +124,6 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
   .ch { font-size: 34px; font-weight: 300; display: flex; align-items: baseline; gap: 16px; }
   .ch .latin { font-size: 11px; text-transform: uppercase; color: var(--fg-faint); }
   .lead { font-size: 17px; letter-spacing: .14em; }
-  .t { font-size: 14px; color: var(--fg-soft); }
 
   /* 光：一块斜斜的日光，隔着格栅，慢慢走过墙面 */
   .sun {
@@ -158,7 +153,6 @@ const bars = [1, 1, 2, 1, 1, 3, 1, 2, 1, 1, 5, 1, 1, 2, 1];
   .idx { padding-block: var(--space-1) var(--space-2); }
   .idx-head { display: grid; gap: 18px; margin-bottom: var(--space-1); max-width: 40em; }
   .idx-head h2 { font-size: clamp(28px, 3.2vw, 46px); font-weight: 300; letter-spacing: .2em; }
-  .idx-lead { color: var(--fg-soft); }
   .rows { border-top: 1px solid var(--line); }
   .row {
     display: grid; grid-template-columns: 3em minmax(10em, 1.2fr) 1.6fr auto 2em; align-items: baseline;
