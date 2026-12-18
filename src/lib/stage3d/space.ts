@@ -52,6 +52,17 @@ export function space(bars: number[]): string {
       vec2 q = (uv - .5) * vec2(.8, 1.) * (2. * tan(radians(13.5)));
       vec3 ray = normalize(forward + q.x * right + q.y * cross(forward, right));
       vec3 inv = 1. / mix(ray, vec3(.000001), lessThan(abs(ray), vec3(.000001)));
+      vec3 sun = vec3(.17, .495, 1.);
+      vec3 key = normalize(sun);
+      // 木球按像素覆盖率与背后混合，轮廓不出锯齿；fwidth 要在分支前求。
+      vec3 rel = person - eye;
+      float t = dot(ray, rel);
+      vec3 offset = ray * t - rel;
+      float miss = length(offset);
+      float cover = clamp((person.y - miss) / max(fwidth(miss), 1e-5) + .5, 0., 1.);
+      float hit = max(0., person.y * person.y - miss * miss);
+      vec3 normal = (offset - ray * sqrt(hit)) / person.y;
+      vec3 ball = dotColor * (.79 + .24 * normal.y + .35 * max(0., dot(normal, key)));
       float dist = ray.y < 0. ? -eye.y * inv.y : 1000.;
       vec3 n = vec3(0., 1., 0.);
       for (int i = 0; i < 9; ++i) {
@@ -64,19 +75,11 @@ export function space(bars: number[]): string {
       vec3 p = eye + ray * dist;
       if (p.z > rear + .13) {
         float y = eye.y + ray.y * (rear - eye.z) * inv.z;
-        return y > height ? surface : mix(beam, surface, .06 + .08 * night + .045 * y + .036 * y * y);
+        return mix(y > height ? surface : mix(beam, surface, .06 + .08 * night + .045 * y + .036 * y * y), ball, cover);
       }
 
-      vec3 sun = vec3(.17, .495, 1.);
-      vec3 key = normalize(sun);
-      vec3 rel = person - eye;
-      float t = dot(ray, rel);
-      vec3 offset = ray * t - rel;
-      float hit = person.y * person.y - dot(offset, offset);
-      if (hit > 0. && t - sqrt(hit) < dist) {
-        vec3 normal = (offset - ray * sqrt(hit)) / person.y;
-        return dotColor * (.79 + .24 * normal.y + .35 * max(0., dot(normal, key)));
-      }
+      if (t - sqrt(hit) >= dist) cover = 0.;
+      if (cover >= 1.) return ball;
 
       // 把受光点投回门洞和每道片墙，半影随遮挡物与受光面的距离扩散。
       float depth = max(0., rear - p.z);
@@ -112,7 +115,7 @@ export function space(bars: number[]): string {
       float shadow = length(delta - key * dot(delta, key));
       float under = dot(delta, key) < 0. ? 1. - smoothstep(.045, .141, shadow) : 0.;
       clay *= 1. - .21 * contact - .19 * under - .68 * exp(-length(delta.xz) * 21. - p.y * 8.);
-      return mix(clay, surface, .51 * smoothstep(-2., 5.6, p.z));
+      return mix(mix(clay, surface, .51 * smoothstep(-2., 5.6, p.z)), ball, cover);
     }
   `;
 }
